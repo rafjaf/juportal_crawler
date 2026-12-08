@@ -20,8 +20,14 @@
       "court": "CASS",
       "date": "2007-01-19",
       "roleNumber": "C.04.0107.N",
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "civil",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2007:ARR.20070119.2"
+      ],
       "sitemap": [
-        "https://juportal.just.fgov.be/JUPORTAsitemap/2007/01/19/sitemap_1.xml"
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2007/01/19/sitemap_1.xml",
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/07/sitemap_1.xml"
       ],
       "abstractFR": [
         "La limitation de la déduction à maximum 50 % de la taxe sur la valeur ajoutée acquittée relativement aux voitures automobiles servant au transport de personnes ne s'applique pas aux véhicules destinés à être vendus ou donnés en location par un assujetti dont l'activité économique spécifique consiste dans la vente ou la location de véhicules automobiles; il y a lieu d'entendre par 'activité économique spécifique' une activité qui n'est pas occasionnelle et qui s'adresse au public, pour laquelle il n'est pas requis que cette activité soit la seule ou la plus importante ni que l'offre soit faite à une clientèle illimitée (1). (1) Voir les conclusions du M.P. publiées à leur date dans A.C."
