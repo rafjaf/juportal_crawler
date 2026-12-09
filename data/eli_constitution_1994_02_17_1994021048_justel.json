@@ -327,11 +327,17 @@
       "court": "CASS",
       "date": "2023-12-04",
       "roleNumber": "S.22.0077.N",
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "social",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2023:ARR.20231204.3N.1"
+      ],
       "sitemap": [
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/18/sitemap_1257.xml",
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/17/sitemap_1257.xml",
         "https://juportal.just.fgov.be/JUPORTAsitemap/2024/05/31/sitemap_55.xml",
-        "https://juportal.just.fgov.be/JUPORTAsitemap/2023/12/04/sitemap_2.xml"
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2023/12/04/sitemap_2.xml",
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/08/sitemap_1.xml"
       ],
       "abstractFR": null,
       "abstractNL": [
@@ -2372,11 +2378,17 @@
       "court": "CASS",
       "date": "2023-12-04",
       "roleNumber": "S.22.0077.N",
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "social",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2023:ARR.20231204.3N.1"
+      ],
       "sitemap": [
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/18/sitemap_1257.xml",
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/17/sitemap_1257.xml",
         "https://juportal.just.fgov.be/JUPORTAsitemap/2024/05/31/sitemap_55.xml",
-        "https://juportal.just.fgov.be/JUPORTAsitemap/2023/12/04/sitemap_2.xml"
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2023/12/04/sitemap_2.xml",
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/08/sitemap_1.xml"
       ],
       "abstractFR": null,
       "abstractNL": [

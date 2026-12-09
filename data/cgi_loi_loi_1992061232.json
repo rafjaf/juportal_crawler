@@ -5159,10 +5159,16 @@
       "court": "CASS",
       "date": "2024-09-27",
       "roleNumber": "F.22.0062.N",
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "tax",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2024:ARR.20240927.1N.7"
+      ],
       "sitemap": [
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/18/sitemap_2060.xml",
         "https://juportal.just.fgov.be/JUPORTAsitemap/2025/10/17/sitemap_2060.xml",
-        "https://juportal.just.fgov.be/JUPORTAsitemap/2024/11/21/sitemap_15.xml"
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2024/11/21/sitemap_15.xml",
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/08/sitemap_2.xml"
       ],
       "abstractFR": null,
       "abstractNL": [
