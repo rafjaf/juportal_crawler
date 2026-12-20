@@ -42,7 +42,7 @@ export const MAX_ARTICLE_RANGE = 10;
  *  - Prefix before Art. is now `(?:.*?\s+)?(?:[ld]')?` to handle qualifiers
  *    containing non-word chars (e.g. "Protocole n° 1,") and French elision
  *    forms such as "l'art." or "d'art.".
- *  - Art. keyword broadened to `A(?:r?t+|r)\.` to also match abbreviated
+ *  - Art. keyword broadened to `A+(?:r?t+|r)\.` to also match abbreviated
  *    forms `Ar.`, `At.` found in practice.
  *  - Trailing counter broadened to `\d{2,}\b.*$` so variants like
  *    "30 Lien ELI No pub 1980121550" and "30 Lien DB Justel …" are accepted,
@@ -50,7 +50,7 @@ export const MAX_ARTICLE_RANGE = 10;
  *    the trailing publication counter (all known counters are 2+ digits).
  */
 export const RE_ART_REF_WITH_COUNTER =
-  /\d{2}-\d{2}-\d{4}\s*-\s*(?:.*?\s+)?(?:[ld]')?A(?:r?t+|r)\.\s*(.+?)\s*-\s*\d{2,}\b.*$/i;
+  /\d{2}-\d{2}-\d{4}\s*-\s*(?:.*?\s+)?(?:[ld]')?A+(?:r?t+|r)\.\s*(.+?)\s+-\s+\d{2,}\b.*$/i;
 
 /**
  * Fallback for legal-basis references without a trailing counter.
@@ -58,7 +58,7 @@ export const RE_ART_REF_WITH_COUNTER =
  * Same prefix/Art. improvements as RE_ART_REF_WITH_COUNTER.
  */
 export const RE_ART_REF_NO_COUNTER =
-  /\d{2}-\d{2}-\d{4}\s*-\s*(?:.*?\s+)?(?:[ld]')?A(?:r?t+|r)\.\s*(.+?)\s*$/i;
+  /\d{2}-\d{2}-\d{4}\s*-\s*(?:.*?\s+)?(?:[ld]')?A+(?:r?t+|r)\.\s*(.+?)\s*$/i;
 
 /**
  * Matches a legal-basis reference that contains "Art." but no date.
@@ -67,7 +67,7 @@ export const RE_ART_REF_NO_COUNTER =
  * Capture group 1: the article(s) portion.
  */
 export const RE_ART_REF_NO_DATE =
-  /\s*-\s*(?:.*?\s+)?(?:[ld]')?A(?:r?t+|r)\.\s*(.+?)\s*$/i;
+  /\s*-\s*(?:.*?\s+)?(?:[ld]')?A+(?:r?t+|r)\.\s*(.+?)\s*$/i;
 
 /**
  * Matches a legal-basis reference that has a date but NO article reference.
@@ -105,7 +105,7 @@ export const RE_PUBLICATION_REF = /\s-\s-\s/;
  * e.g. "ancien Code Civil - 544", "oud Burgerlijk Wetboek - 1382"
  * Capture group 1: the article number(s).
  */
-export const RE_OLD_STYLE_ART_REF = /^.+\s*-\s*(\d+\w*(?:\s*,\s*\d+\w*)*)\s*$/
+export const RE_OLD_STYLE_ART_REF = /^.+\s+-\s+(\d+\w*(?:\s*,\s*\d+\w*)*)\s*$/
 
 /**
  * Map Dutch document type names in Belgian ELI paths to their French equivalents.

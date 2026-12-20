@@ -282,8 +282,8 @@ async function main() {
       logInfo(chalk.gray(`  No log.json found — will use network for all entries.`));
     }
 
-    // Clear errors.json so appendParseError re-records only what still fails
-    saveErrorsFile({});
+    // Keep unvisited entries in the cache if the user quits mid-run.
+    saveErrorsFile({ ...originalErrors });
 
     const settings = loadSettings();
     let fixedCount = 0;
@@ -309,7 +309,11 @@ async function main() {
         let offlineFixed = 0;
 
         for (const rawText of originalTexts) {
-          const oldStyleArticles = extractOldStyleArticle(rawText);
+          // A sitemap URL can be reused. Require the exact row in the
+          // logged judgement, not just the same URL.
+          const sameRow = (logEntry.missingEliBases || [])
+            .find(b => b.legalBasisFR === rawText || b.legalBasisNL === rawText);
+          const oldStyleArticles = sameRow && extractOldStyleArticle(rawText);
           if (oldStyleArticles) {
             const lawKey = extractLegalBasisKey(rawText);
             // Use the single abstract when unambiguous; null for multi-fiche judgements.
@@ -331,8 +335,8 @@ async function main() {
                 article: art,
                 abstractFR,
                 abstractNL,
-                legalBasisFR: null,
-                legalBasisNL: null,
+                legalBasisFR: sameRow.legalBasisFR,
+                legalBasisNL: sameRow.legalBasisNL,
               });
             }
             offlineFixed++;
@@ -342,11 +346,10 @@ async function main() {
           }
         }
 
-        if (stillUnparseable.length > 0) {
-          const currentErrors = loadErrorsFile();
-          currentErrors[sitemapUrl] = stillUnparseable;
-          saveErrorsFile(currentErrors);
-        }
+        const currentErrors = loadErrorsFile();
+        if (stillUnparseable.length) currentErrors[sitemapUrl] = stillUnparseable;
+        else delete currentErrors[sitemapUrl];
+        saveErrorsFile(currentErrors);
 
         if (offlineFixed > 0 && stillUnparseable.length === 0) {
           logSuccess(`✔ All ${originalTexts.length} error(s) resolved offline.`);
@@ -365,7 +368,21 @@ async function main() {
 
       // ── Network re-fetch (no log entry found) ──────────────────────────────
       const counters = { skippedCourt: 0, savedJudgements: 0, errorCount: 0 };
-      const success = await processSingleSitemapUrl(sitemapUrl, settings, counters, { markProcessed: false, log: logEnabled });
+      const result = await fetchSitemapResult(sitemapUrl);
+      if (result.type !== 'save') {
+        if (result.type === 'error') networkErrorCount++;
+        else unchangedCount++;
+        continue;
+      }
+      // Only remove rows that were actually found and parsed again. A
+      // changed sitemap or a different language may omit the old row.
+      const bases = result.abstractToBasesMap.flatMap(f => [...f.legalBases, ...f.missingEliBases]);
+      const retained = originalTexts.filter(text => !bases.some(b =>
+        b.legalBasisFR === text || b.legalBasisNL === text));
+      const pending = loadErrorsFile();
+      if (retained.length) pending[sitemapUrl] = retained;
+      else delete pending[sitemapUrl];
+      const success = commitSitemapResult(result, sitemapUrl, settings, counters, { markProcessed: false, log: logEnabled });
 
       if (!success && counters.errorCount > 0) {
         // Network or fatal error — restore original errors for this URL so they
@@ -604,7 +621,7 @@ async function main() {
     logInfo(`  Non-CASS skipped:   ${skippedCourt}`);
     if (errorCount > 0) logError(`  Errors:             ${errorCount}`);
     logInfo('');
-    const summaryLine = savedJudgements === 0
+    const summaryLine = savedJudgements === 0 && errorCount === 0
       ? 'Nothing new found.'
       : `Redo: ${savedJudgements} judgement(s) saved${errorCount > 0 ? `, ${errorCount} error(s)` : ''}.`;
     console.log(`SUMMARY: ${summaryLine}`);
@@ -751,10 +768,12 @@ async function main() {
   logInfo('');
 
   // Machine-readable summary line parsed by scheduled_run.sh for ntfy notification
-  const summaryLine = savedJudgements === 0
+  const summaryLine = savedJudgements === 0 && errorCount === 0
     ? 'Nothing new found.'
     : `${newSitemapIndexCount} index(es) processed, ${savedJudgements} judgement(s) saved${errorCount > 0 ? `, ${errorCount} error(s)` : ''}.`;
   console.log(`SUMMARY: ${summaryLine}`);
+
+  if (errorCount > 0) process.exitCode = 1;
 
   // Always show the quit prompt; if we have an interactive terminal,
   // we wait until 'q' or Ctrl+C is pressed (which is handled by setupQuitListener).

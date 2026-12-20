@@ -35,6 +35,17 @@ node index.js [option]
 
 Press `q` at any time during a crawl to quit gracefully (all in-memory data is flushed to disk before exit).
 
+## Checking skipped judgments
+
+See the [crawler review](docs/crawler-review.md) for the audited sources, coverage and limitations. The following commands run independently of the scheduled crawl.
+
+| Command | Result |
+|---|---|
+| `node scripts/recover-bases.js` | Preview verified additions from the local `missing_eli.json`. Append `--apply` to add missing article/ECLI pairs while preserving existing records and source evidence. |
+| `node scripts/review-no-basis.js 10` | Review up to ten outstanding pages. Repeat manually to resume. Read `review/text.md` for text-only citations and `review/structured.md` for fiche references. Both lists are for human review and never write to `data/`. |
+
+The local `split_texts.json` must include articles 407–447bis for the volume numbered `1808121050`. The two constitutional versions are selected by judgment date using 27 February 1994 as the effective date of the coordinated version.
+
 ## Output
 
 Extracted judgements are stored as JSON files in the `data/` directory, one file per Belgian statute, named after its ELI identifier (e.g. `cgi_loi_loi_1804032230.json`). Each file contains judgement records keyed by ECLI and article, with the date, roll number, roll-number system, matter derived from legacy roll numbers (or `null` for `CAS`), source URLs, and French/Dutch abstract text. Language variants are merged without overwriting one another.

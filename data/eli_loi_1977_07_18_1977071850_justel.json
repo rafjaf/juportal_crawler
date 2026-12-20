@@ -245,6 +245,27 @@
       ]
     }
   },
+  "56": {
+    "ECLI:BE:CASS:1984:ARR.19841114.2": {
+      "court": "CASS",
+      "date": "1984-11-14",
+      "roleNumber": "7136",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19841114.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/11/14/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, la juridiction qui condamne le prévenu, par application des articles 56 et 220, alinéa 1er, de la loi générale sur les douanes et accises, pour avoir importé des marchandises en Belgique sans les déclarer, doit ordonner la confiscation de ces marchandises. (Loi générale sur les douanes et accises, art. 221, alinéa 1er.)"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen moet het gerecht, dat de beklaagde met toepassing van artt. 56, 220, alinéa 1, Douane en Accijnzenwet veroordeelt ter zake van invoer van goederen in België zonder ze aan te geven, de verbeurdverklaring van die goederen bevelen. (Art. 221, alinéa 1, Algemene Douane en Accijnzenwet.)"
+      ]
+    }
+  },
   "118": {
     "ECLI:BE:CASS:2002:ARR.20021105.4": {
       "court": "CASS",
@@ -338,6 +359,25 @@
       ],
       "abstractNL": [
         "Het ontslag van rechtsvervolging van de douane-expediteur, eens de sluikerij ten laste van de klant is bewezen, dient ook te worden uitgesproken ten voordele van de natuurlijke persoon die wordt vervolgd als strafrechtelijk verantwoordelijke voor de douane-expediteur die een rechtspersoon is."
+      ]
+    },
+    "ECLI:BE:CASS:1992:ARR.19920915.14": {
+      "court": "CASS",
+      "date": "1992-09-15",
+      "roleNumber": "4298",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1992:ARR.19920915.14"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1992/09/15/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "L'agent en douane ayant fait une déclaration pour transit communautaire, pour lequel les formalités douanières requises sont remplies est, en règle générale, responsable vis-à-vis de l'Administration des douanes et accises pour le payement des droits d'entrée, en raison du simple fait que les marchandises déclarées en transit n'ont pas été réexportées, ce indépendamment d'un dol ou d'une infraction à la loi pénale, et quelle que soit la raison pour laquelle les marchandises n'ont pas été réexportées. ( Lois coordonnées sur les douanes et accises, art. 118 et 135; Règlement (CEE) n° 222/77 du 13 décembre 1976 relatif au transit communautaire, art. 11 et 13. )"
+      ],
+      "abstractNL": [
+        "De douane-expediteur die een aangifte voor communautair douanevervoer heeft gedaan, ten aanzien waarvan de vereiste douaneformaliteiten zijn vervuld, is, in de regel, jegens het Bestuur van Douane en Accijnzen, aansprakelijk voor het betalen van de invoerrechten wegens het loutere feit dat de in doorvoer aangegeven koopwaren niet zijn wederuitgevoerd gewest, zulks afgezien van welk bedrog of overtreding van de Strafwet dan ook, en welke ook de oorzaak weze van de niet-wederuitvoer. ( Artt. 118 en 135, Douane en Accijnzenwet; artt. 11 en 13, EEG Verordening 222/77, betreffende het communautair douanevervoer, van 13 december 1976. )"
       ]
     }
   },
@@ -556,6 +596,25 @@
       ],
       "abstractNL": [
         "De wet verleent aan de ambtenaren van de bijzondere belastingsinspectie de machten van de ambtenaren der douane en accijnzen, onder meer deze tot het verrichten van een visitatie in de door haar bepaalde voorwaarden; de omstandigheid dat ze deze niet zelf verrichten maar hiervoor slechts bijstand verlenen aan ambtenaren van douane en accijnzen doet geen afbreuk aan hun eigen machten inzake douane en accijnzen."
+      ]
+    },
+    "ECLI:BE:CASS:1988:ARR.19880419.13": {
+      "court": "CASS",
+      "date": "1988-04-19",
+      "roleNumber": "2290",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1988:ARR.19880419.13"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1988/04/19/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "La règle, consacrée par l'article 197 de la loi générale sur les douanes et accises, en vertu de laquelle la visite domiciliaire autorisée par le juge au tribunal de police doit se faire en sa présence ou en celle de son greffier ou d'un agent de l'autorité publique, n'est pas applicable à la visite qui, en vertu de l'article 123 de la loi relative au régime d'accise des alcools, se fait lorsqu'existent des soupçons de distillerie clandestine."
+      ],
+      "abstractNL": [
+        "De regel van art. 197 van de Douanen en accijnzenwet, volgens welke de door de politierechter toegestane zoeking in diens aanwezigheid moet plaatshebben of in die van zijn griffier of van een hiermede belaste agent van de openbare macht, is niet toepasselijk bij de zoeking die krachtens art. 123 van de Alcoholwet plaatsheeft wanneer geheime stokerij wordt vermoed."
       ]
     }
   },
@@ -822,6 +881,44 @@
       "abstractNL": [
         "Het voorhanden hebben van pakjes sigaretten niet bekleed met Belgische fiscale bandjes waarop invoerrechten, accijns en bijzondere accijns verschuldigd zijn, is geen onachtzaamheids- of onopzettelijk misdrijf, maar vereist algemeen opzet, dit is het opzet om wetens en willens de strafrechtelijk verboden, respectievelijk geboden handeling te stellen of na te laten."
       ]
+    },
+    "ECLI:BE:CASS:1984:ARR.19841114.2": {
+      "court": "CASS",
+      "date": "1984-11-14",
+      "roleNumber": "7136",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19841114.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/11/14/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, la juridiction qui condamne le prévenu, par application des articles 56 et 220, alinéa 1er, de la loi générale sur les douanes et accises, pour avoir importé des marchandises en Belgique sans les déclarer, doit ordonner la confiscation de ces marchandises. (Loi générale sur les douanes et accises, art. 221, alinéa 1er.)"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen moet het gerecht, dat de beklaagde met toepassing van artt. 56, 220, alinéa 1, Douane en Accijnzenwet veroordeelt ter zake van invoer van goederen in België zonder ze aan te geven, de verbeurdverklaring van die goederen bevelen. (Art. 221, alinéa 1, Algemene Douane en Accijnzenwet.)"
+      ]
+    },
+    "ECLI:BE:CASS:1982:ARR.19820512.2": {
+      "court": "CASS",
+      "date": "1982-05-12",
+      "roleNumber": "6465",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1982:ARR.19820512.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1982/05/12/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "Les lois qui organisent la répression de la fraude en matière de douanes et accises punissent, en règle, la simple violation matérielle de leurs dispositions, abstraction faite de l'intention du contrevenant. (Arrêté royal du 18 juillet 1977, portant coordination des dispositions générales relatives aux douanes et accises, art. 220, par. 1er.)"
+      ],
+      "abstractNL": [
+        "De wetten tot regeling van de straffen inzake douane en accijnzen stellen in de regel straf op de enkele overtreding van de douanevoorschriften en houden geen rekening met de bedoeling van de overtreder <1>. (Art. 220, alinéa 1, K.B. 18 juli 1977 houdende coördinatie van de algemene bepalingen inzake douane en accijnzen.)"
+      ]
     }
   },
   "221": {
@@ -945,6 +1042,141 @@
       "abstractNL": [
         "Het voorhanden hebben van pakjes sigaretten niet bekleed met Belgische fiscale bandjes waarop invoerrechten, accijns en bijzondere accijns verschuldigd zijn, is geen onachtzaamheids- of onopzettelijk misdrijf, maar vereist algemeen opzet, dit is het opzet om wetens en willens de strafrechtelijk verboden, respectievelijk geboden handeling te stellen of na te laten."
       ]
+    },
+    "ECLI:BE:CASS:1984:ARR.19841114.2": {
+      "court": "CASS",
+      "date": "1984-11-14",
+      "roleNumber": "7136",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19841114.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/11/14/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, la juridiction qui condamne le prévenu, par application des articles 56 et 220, alinéa 1er, de la loi générale sur les douanes et accises, pour avoir importé des marchandises en Belgique sans les déclarer, doit ordonner la confiscation de ces marchandises. (Loi générale sur les douanes et accises, art. 221, alinéa 1er.)"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen moet het gerecht, dat de beklaagde met toepassing van artt. 56, 220, alinéa 1, Douane en Accijnzenwet veroordeelt ter zake van invoer van goederen in België zonder ze aan te geven, de verbeurdverklaring van die goederen bevelen. (Art. 221, alinéa 1, Algemene Douane en Accijnzenwet.)"
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19891011.12": {
+      "court": "CASS",
+      "date": "1989-10-11",
+      "roleNumber": "6540",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19891011.12"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/10/11/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non-reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douanen en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19890614.9": {
+      "court": "CASS",
+      "date": "1989-06-14",
+      "roleNumber": "6135",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19890614.9"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/06/14/sitemap_8.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douane en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1985:ARR.19850521.3": {
+      "court": "CASS",
+      "date": "1985-05-21",
+      "roleNumber": "3696",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850521.3"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/05/21/sitemap_6.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, la valeur des marchandises prohibées fixée régulièrement conformément à l'article 223 de la loi générale sur les douanes et accises, sert de fondement au calcul de l'amende prévue par l'article 221, alinéa 2, de cette loi."
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen dient de overeenkomstig artikel 223 Douane en Accijnzenwet regelmatig vastgestelde waarde van de verboden goederen als grondslag voor de berekening van de geldboete, bepaald bij art. 221, alinéa 2, van die wet."
+      ]
+    },
+    "ECLI:BE:CASS:1985:ARR.19850226.1": {
+      "court": "CASS",
+      "date": "1985-02-26",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850226.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/02/26/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "Aux termes de l'article 221, alinéa 2, de la loi générale sur les douanes et accises l'amende à prononcer pour les marchandises prohibées est égale à deux fois leur valeur; sont prohibées, au sens de cette disposition, les marchandises qui sont exportées sans observation des formalités légales."
+      ],
+      "abstractNL": [
+        "Luidens art. 221, alinéa 2, van de algemene wet inzake douane en accijnzen beloopt de geldboete, wanneer het om verboden goederen gaat, tweemaal de waarde van die goederen; in de zin van die bepaling zijn als verboden aan te merken de goederen die worden uitgevoerd zonder dat de wettelijke formaliteiten worden vervuld."
+      ]
+    }
+  },
+  "222": {
+    "ECLI:BE:CASS:1989:ARR.19891011.12": {
+      "court": "CASS",
+      "date": "1989-10-11",
+      "roleNumber": "6540",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19891011.12"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/10/11/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non-reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douanen en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19890614.9": {
+      "court": "CASS",
+      "date": "1989-06-14",
+      "roleNumber": "6135",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19890614.9"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/06/14/sitemap_8.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douane en Accijnzenwet 18 juli 1977. )"
+      ]
     }
   },
   "223": {
@@ -960,6 +1192,103 @@
       ],
       "abstractNL": [
         "Wanneer bij vrijspraak van de niet BTW-plichtige douaneschuldenaar, de teruggave van de inbeslaggenomen goederen niet mogelijk is omdat de goederen, met miskenning van de voorschriften van artikel 276 AWDA, intussen reeds werden vervreemd, kan hij als schadevergoeding aanspraak maken op de vervangingswaarde van de zaak, nl. het bedrag dat nodig is om zich een gelijkaardige zaak aan te schaffen, alsmede op de BTW, de vergoedende interest en de verwijlinterest vanaf de datum van de uitspraak tot het ogenblik van de betaling."
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19891011.12": {
+      "court": "CASS",
+      "date": "1989-10-11",
+      "roleNumber": "6540",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19891011.12"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/10/11/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non-reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douanen en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19890614.9": {
+      "court": "CASS",
+      "date": "1989-06-14",
+      "roleNumber": "6135",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19890614.9"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/06/14/sitemap_8.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douane en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1985:ARR.19850521.3": {
+      "court": "CASS",
+      "date": "1985-05-21",
+      "roleNumber": "3696",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850521.3"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/05/21/sitemap_6.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, la valeur des marchandises prohibées fixée régulièrement conformément à l'article 223 de la loi générale sur les douanes et accises, sert de fondement au calcul de l'amende prévue par l'article 221, alinéa 2, de cette loi."
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen dient de overeenkomstig artikel 223 Douane en Accijnzenwet regelmatig vastgestelde waarde van de verboden goederen als grondslag voor de berekening van de geldboete, bepaald bij art. 221, alinéa 2, van die wet."
+      ]
+    }
+  },
+  "224": {
+    "ECLI:BE:CASS:1989:ARR.19891011.12": {
+      "court": "CASS",
+      "date": "1989-10-11",
+      "roleNumber": "6540",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19891011.12"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/10/11/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non-reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douanen en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19890614.9": {
+      "court": "CASS",
+      "date": "1989-06-14",
+      "roleNumber": "6135",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19890614.9"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/06/14/sitemap_8.xml"
+      ],
+      "abstractFR": [
+        "La condamnation à la confiscation de la marchandise ayant fait l'objet d'une importation ou d'une tentative d'importation sans déclaration et au payement de la contrevaleur de cette marchandise en cas de non reproduction de celle-ci, ne peut être prononcée avec sursis. ( Loi générale sur les douanes et accises, art. 221 à 224. )"
+      ],
+      "abstractNL": [
+        "De veroordeling tot de verbeurdverklaring van goederen bij invoer of poging tot invoer zonder aangifte, alsook tot de betaling van de tegenwaarde van die goederen bij niet-vertoning ervan, kan niet met uitstel worden uitgesproken. ( Art. 221 tot 224 Douane en Accijnzenwet 18 juli 1977. )"
       ]
     }
   },
@@ -1006,6 +1335,48 @@
       ],
       "abstractNL": [
         "Misdrijven, fraudes of overtredingen van de wet in verband met de rechten verschuldigd bij invoer of bij uitvoer worden vastgesteld, dit is geboekt, bij een proces-verbaal opgesteld door daartoe bevoegde personen waarvan, indien de bekeurde bij het opmaken niet aanwezig is, hem een afschrift moet worden toegestuurd met als doel zijn rechten van verdediging te waarborgen en de mededeling van de douaneschuld aan de belastingschuldige te verzekeren (1) (2). (1) Het Hof van Justitie besliste eerder dat de boeking van de douaneschuld een administratieve handeling is die niet noodzakelijk bestaat in de inschrijving in de boeken van het betrokken bedrag door de douaneautoriteit (H.v.J. 11 okt. 2001, C-30/00, Jur. H.v.J. 2001, I, 7513) en dat de lidstaten niet verplicht zijn specifieke regels vast te stellen met betrekking tot de mededeling van de douaneschuld wanneer dit kan gebeuren volgens interne procedureregels van algemene strekking die de nodige garantie bieden (H.v.J. 23 feb. 2006, C-201/04, Jur. H.v.J., 2006, I, 2049). (2) Artt. 217.1, 218.1, 218.3, 221.1 en 221.3, Communautair Douanewetboek zoals van toepassing vóór de wijziging bij Verordening (EG) nr 2700/2000 van het Europees parlement en de Raad van 16 nov. 2000."
+      ]
+    }
+  },
+  "230": {
+    "ECLI:BE:CASS:1985:ARR.19850226.1": {
+      "court": "CASS",
+      "date": "1985-02-26",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850226.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/02/26/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "L'article 230 de la loi générale sur les douanes et accises, en vertu duquel, en cas de tentative de frauder les droits du Trésor, la peine d'emprisonnement prévue aux articles 220 et 231 de cette loi n'est pas encourue si la saisie des marchandises a lieu uniquement pour inobservation des formalités relatives aux documents servant à justifier le transport, ou s'il s'agit de marchandises reconnues indigènes, n'est pas applicable au cas de fraude de droits : il y a fraude de droits, au sens des lois sur les douanes et accises, non seulement en cas de défaut de payement de droits dus mais aussi lorsque, en cas d'exportation, de transit ou d'importation, une mesure légale de contrôle est éludée."
+      ],
+      "abstractNL": [
+        "Art. 230 van de algemene wet inzake douane en accijnzen, luidens hetwelk, bij poging tot ontduiking van de rechten van de Schatkist, de bij de artt. 230 en 231 van die wet bepaalde gevangenisstraf nooit wordt opgelopen ingeval de inbeslagneming van de goederen alleen geschiedt wegens niet-naleving van de formaliteiten in verband met de bescheiden tot dekking van het vervoer of ingeval het goederen geldt die als inlands worden erkend, is niet van toepassing wanneer rechten werden ontdoken; ontduiking van rechten in de zin van de wetten inzake douane en accijnzen bestaat niet alleen wanneer men zich aan de betaling van verschuldigde rechten onttrekt, maar ook wanneer men, bij uitvoer, doorvoer of invoer, een wettelijke controlemaatregel ontwijkt."
+      ]
+    }
+  },
+  "231": {
+    "ECLI:BE:CASS:1985:ARR.19850226.1": {
+      "court": "CASS",
+      "date": "1985-02-26",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850226.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/02/26/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "L'article 230 de la loi générale sur les douanes et accises, en vertu duquel, en cas de tentative de frauder les droits du Trésor, la peine d'emprisonnement prévue aux articles 220 et 231 de cette loi n'est pas encourue si la saisie des marchandises a lieu uniquement pour inobservation des formalités relatives aux documents servant à justifier le transport, ou s'il s'agit de marchandises reconnues indigènes, n'est pas applicable au cas de fraude de droits : il y a fraude de droits, au sens des lois sur les douanes et accises, non seulement en cas de défaut de payement de droits dus mais aussi lorsque, en cas d'exportation, de transit ou d'importation, une mesure légale de contrôle est éludée."
+      ],
+      "abstractNL": [
+        "Art. 230 van de algemene wet inzake douane en accijnzen, luidens hetwelk, bij poging tot ontduiking van de rechten van de Schatkist, de bij de artt. 230 en 231 van die wet bepaalde gevangenisstraf nooit wordt opgelopen ingeval de inbeslagneming van de goederen alleen geschiedt wegens niet-naleving van de formaliteiten in verband met de bescheiden tot dekking van het vervoer of ingeval het goederen geldt die als inlands worden erkend, is niet van toepassing wanneer rechten werden ontdoken; ontduiking van rechten in de zin van de wetten inzake douane en accijnzen bestaat niet alleen wanneer men zich aan de betaling van verschuldigde rechten onttrekt, maar ook wanneer men, bij uitvoer, doorvoer of invoer, een wettelijke controlemaatregel ontwijkt."
       ]
     }
   },
@@ -1060,6 +1431,27 @@
       ]
     }
   },
+  "248": {
+    "ECLI:BE:CASS:1984:ARR.19840306.5": {
+      "court": "CASS",
+      "date": "1984-03-06",
+      "roleNumber": "8592",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19840306.5"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/03/06/sitemap_9.xml"
+      ],
+      "abstractFR": [
+        "La loi du 20 avril 1874 sur la détention préventive n'est pas applicable à la répression de la fraude en matière de douanes et accises. ( Loi du 20 avril 1874, art. 22; loi relative au régime d'accise des alcools ( arr. roy. de coordination du 12 juillet 1978 ), art. 128; loi générale sur les douanes et accises ( arr. roy. de coordination du 18 juillet 1977 ), art. 248. )"
+      ],
+      "abstractNL": [
+        "De Wet Voorlopige Hechtenis is niet toepasselijk op de bestraffing van het bedrog inzake douane en accijnzen. ( Art. 22 Wet Voorlopige Hechtenis; art. 128 Alcoholwet; art. 248 Douane- en Accijnzenwet. )"
+      ]
+    }
+  },
   "249": {
     "ECLI:BE:CASS:2020:ARR.20201110.2N.6": {
       "court": "CASS",
@@ -1074,6 +1466,25 @@
       ],
       "abstractNL": [
         "Uit de wetsgeschiedenis van het KB Uitvoer, alsook uit de rechtstreekse werking van Verordening (EU) nr. 36/12 en de wijzigingsverordeningen volgt dat het Bericht in het Belgisch Staatsblad van 2 april 2012 over toepassing van Verordening (EU) nr. 36/12 enkel een informatieve waarde heeft; dat bericht is niet vereist voor de inwerkingtreding van de vergunningsplicht bepaald in vermelde verordeningen; evenmin is dat bericht een uitvoeringsbesluit waarvan de overtreding strafbaar is gesteld door artikel 9, § 1 KB Uitvoer."
+      ]
+    },
+    "ECLI:BE:CASS:1984:ARR.19840307.1": {
+      "court": "CASS",
+      "date": "1984-03-07",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19840307.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/03/07/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "L'emprisonnement subsidiaire à une amende prononcée du chef d'un délit en matière de douanes et accises ne peut excéder trois mois. (Code pénal, art. 40 et 100; loi générale sur les douanes et accises, art. 249, alinéa 2.)"
+      ],
+      "abstractNL": [
+        "De gevangenisstraf ter vervanging van een geldboete wegens een wanbedrijf inzake douane en accijnzen mag drie maanden niet te boven gaan. ( Artt. 40 en 100 Sw.; art. 249, alinéa 2, Douane en Accijnzenwet. )"
       ]
     }
   },
@@ -1213,6 +1624,25 @@
         "De rechter kan het begrip bestemmingswijziging en zodoende de strafbaarstelling vervat in artikel 257, § 3, AWDA bepalen aan de hand van het toepassingsgebied van artikel 79.1.a) DWU; onttrekking aan douanetoezicht in de zin van artikel 79.1.a) DWU en artikel 6, § 1 en § 2, a), Accijnswet 2009 is elk handelen dat tot gevolg heeft dat aan de algemene administratie van de douane en accijnzen, al is het maar tijdelijk, de toegang tot de onder douanetoezicht staande goederen wordt belemmerd en dat die administratie de door de douane- en accijnswetgeving voorgeschreven controles niet kan verrichten (1). (1) Zie Cass. 10 maart 2020, AR P.19.1200.N, AC 2020, nr. 175.",
         "In het geval van opslag van de accijnsgoederen die onderworpen zijn aan een accijnsschorsingsregeling is er onttrekking aan douanetoezicht bij iedere fysieke afwezigheid van aan die regeling onderworpen goederen zonder voorafgaande toelating van de algemene administratie van de douane en accijnzen in de door haar toegelaten opslagplaats; feitelijke omstandigheden die aanleiding hebben gegeven tot de fysieke afwezigheid van de goederen zijn daarbij niet bepalend."
       ]
+    },
+    "ECLI:BE:CASS:1984:ARR.19840515.3": {
+      "court": "CASS",
+      "date": "1984-05-15",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19840515.3"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/05/15/sitemap_7.xml"
+      ],
+      "abstractFR": [
+        "N'est pas légalement justifié l'arrêt qui, après avoir relevé que des documents de douane n'ont pas été apurés ou représentés conformément au prescrit de l'article 257, alinéa 1er, de la loi générale sur les douanes et accises, décide que les prévenus, titulaires de ces documents, ne se sont pas rendus coupables d'infraction à cette disposition, et fonde cette décision sur la seule constatation que des tiers ont donné aux marchandises faisant l'objet des documents de douane une destination autre que celle qui y est expressément indiquée et qu'il n'est pas établi que les prévenus ont participé à cette infraction. ( Loi générale, art. 217, alinéa 3. )"
+      ],
+      "abstractNL": [
+        "Niet wettelijk verantwoord is het arrest dat, na te hebben vastgesteld dat de douanedocumenten niet overeenkomstig het voorschrift van artikel 257, alinéa 1, van de algemene wet inzake douane en accijnzen werden aangezuiverd of wederovergelegd, beslist dat de beklaagden _ titularissen dezer documenten _ zich niet aan overtreding van evenvermelde bepaling schuldig hebben gemaakt, en die beslissing laat steunen op de enkele vaststelling dat derden aan de goederen, vermeld in de douanedocumenten, een andere bestemming hebben gegeven dan daarin uitdrukkelijk is vermeld en dat het bewijs niet is geleverd dat de beklaagden aan dat misdrijf hebben deelgenomen. ( Algemene wet inzake douane en accijnzen, art. 217, alinéa 3. )"
+      ]
     }
   },
   "259": {
@@ -1326,6 +1756,25 @@
       "abstractNL": [
         "Wanneer de transactie, bedoeld in art. 263 Douane en Accijnzenwet, rechtmatig is aangegaan, stelt zij een einde aan de betwisting over de vraag of de belasting verschuldigd is dan wel onrechtmatig werd vastgesteld."
       ]
+    },
+    "ECLI:BE:CASS:1982:ARR.19821019.4": {
+      "court": "CASS",
+      "date": "1982-10-19",
+      "roleNumber": "6465",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1982:ARR.19821019.4"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1982/10/19/sitemap_3.xml"
+      ],
+      "abstractFR": [
+        "La transaction prévue par l'article 263 de la loi générale sur les douanes et accises ne concerne que les amendes, la confiscation et la fermeture des fabriques et ateliers; le règlement intervenu entre l'administration et le contribuable au sujet du montant de l'impôt dû, n'a pas pour effet d'éteindre l'action publique."
+      ],
+      "abstractNL": [
+        "De transactie, bedoeld in art. 263 van de algemene wet inzake douane en accijnzen, heeft enkel betrekking op de geldboeten, de verbeurdverklaring en het sluiten der fabrieken en werkplaatsen; de regeling tussen het bestuur en de belastingplichtige inzake het bedrag van de verschuldigde belasting doet de strafvordering niet vervallen."
+      ]
     }
   },
   "264": {
@@ -1371,6 +1820,25 @@
       "abstractNL": [
         "Het bestreden arrest stelt vast dat verweersters (twee vennootschappen) genoodzaakt zijn geweest op grond van artikel 231 van de wet van 26 augustus 1822 een minnelijke schikking met het Bestuur van Douane en Accijnzen aan te gaan. Het stelt aldus impliciet vast dat aan verweersters, althans aan niet nader geïdentificeerde organen of aangestelden van verweersters, een misdrijf van fiscale aard ten laste werd gelegd, en neemt aldus aan dat tussen dat misdrijf en de betaling van de transactionele som een oorzakelijk verband bestaat. Door te oordelen dat de betaling van de transactionele som uitsluitend te wijten is aan de gedraging van eiser (een orgaan of aangestelde van verweersters), zonder te onderzoeken, binnen het kader van de civielrechtelijke vordering, of het feit dat tot toepassing van voornoemd wetsartikel zou hebben geleid, werkelijk bestond en aan eiser of mede aan eiser was te wijten, heeft het bestreden arrest het begrip oorzaak in de zin van de artikelen 1382 en 1383 B.W. miskend."
       ]
+    },
+    "ECLI:BE:CASS:1988:ARR.19881221.11": {
+      "court": "CASS",
+      "date": "1988-12-21",
+      "roleNumber": "6934",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1988:ARR.19881221.11"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1988/12/21/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "L'article 265, alinéa 1er, de la loi générale relative aux douanes et accises, aux termes duquel tous négociants, fabricants, commercants en détail et autres personnes qui, relativement à leur commerce ou profession, et les particuliers qui, concernant leurs propres affaires, auraient quelques relations avec l'administration, seront, sous ce rapport, responsables des faits de leurs employés, ouvriers, domestiques ou autres personnes salariées par eux, pour autant que ces faits seraient relatifs à la profession qu'ils exercent, vise non seulement les ouvriers, domestiques ou autres personnes salariées, mais aussi les employés, c'est-à-dire, au sens de ladite disposition, tous les agents préposés, salariés ou non, qui assistent le commerçant ou le suppléent dans l'exercice de son commerce ou de sa profession."
+      ],
+      "abstractNL": [
+        "Art. 265, alinéa 1, Douane en Accijnzenwet, naar luid waarvan \"alle kooplieden, fabrikanten, neringdoende lieden en verdere personen welke wegens hun handel of bedrijf, en particulieren, welke wegens hun bijzondere zaken in enige betrekking zouden staan met de administratie, te dezen aanzien verantwoordelijk zullen zijn voor de daden van hun bedienden, arbeiders, knechten of verdere door hen bezoldigde personen, voor zover die daden tot het door hen uitgeoefend bedrijf betrekkelijk zijn\", slaat niet alleen op de arbeiders, knechten of andere bezoldigde personen, maar ook op de bedienden, dat zijn, in de zin van die bepaling, alle al dan niet bezoldigde vertegenwoordigers of aangestelden die de handelaar in zijn handel of bedrijf helpen of hem daarin vervangen."
+      ]
     }
   },
   "266": {
@@ -1386,6 +1854,44 @@
       ],
       "abstractNL": [
         "Uit de bewoordingen van art. 266, § 1, Douane en Accijnzenwet dat bepaalt dat \"behoudens tegenstrijdige beschikkingen in bijzondere wetten en onverminderd de boeten en verschuldigdverklaringen ten bate van de Schatkist, de overtreders, hun medeplichtigen en de voor het misdrijf aansprakelijke personen solidair (zijn) gehouden tot betalen van de rechten en taksen welke door de fraude aan de Schatkist werden onttrokken, zomede van de eventueel verschuldigde nalatigheidsintresten\" blijkt niet dat het vermelde artikel slechts toepasselijk is in geval van bewezen verklaren van een misdrijf waarvoor een bijzonder opzet vereist is."
+      ]
+    },
+    "ECLI:BE:CASS:1983:ARR.19830510.2": {
+      "court": "CASS",
+      "date": "1983-05-10",
+      "roleNumber": "6763",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1983:ARR.19830510.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1983/05/10/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La déclaration d'entrée et le payement des droits d'entrée doivent être faits par la personne qui importe effectivement, quelle que soit la qualité dans laquelle elle agit; est légalement justifiée la décision, rendue sur une demande de payement des droits de douane éludés, qui constate que l'expéditeur en douanes n'était que l'exécuteur matériel des instructions données par les demandeurs en vue de la déclaration d'entrée et que ce sont ceux-ci ( les demandeurs ), qui ont importé effectivement et qui sont tenus de payer les droits éludés. ( Loi générale sur les douanes et accises. )"
+      ],
+      "abstractNL": [
+        "De aangifte van invoer en de betaling van de invoerrechten moeten worden gedaan door de persoon die de goederen in feite invoert, ongeacht de hoedanigheid waarin hij optreedt; wettelijk verantwoord is de beslissing op de rechtsvordering tot betaling van ontdoken douanerechten die vaststelt dat de douane-expediteur slechts de materiële uitvoerder was van de onderrichtingen die de eisers, met het oog op de inklaring van de goederen, hebben gegeven en dat deze laatsten ( de eisers ) diegenen zijn die de goederen feitelijk hebben ingevoerd en tot betaling van de verschuldigde ontdoken rechten kunnen worden aangesproken. ( Artt. 4, 118 en 232 Algemene Wet van 26 augustus 1822, thans K.B. van 18 juli 1977 tot coördinering van de bepalingen betreffende de douane en accijnzen; artt. 2, 138 en 266, alinéa 1, bevestigd door de wet van 6 juli 1978. )"
+      ]
+    },
+    "ECLI:BE:CASS:1979:ARR.19791106.1": {
+      "court": "CASS",
+      "date": "1979-11-06",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1979:ARR.19791106.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1979/11/06/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "La déclaration d'entrée et le payement des droits d'entrée doivent être faits par la personne qui importe effectivement, la loi ne faisant pas de distinction entre les personnes qui agissent pour leur propre compte et celles qui agissent en qualité de fondés de pouvoirs ou en qualité de préposés; n'est, dès lors, pas légalement justifiée la décision rendue sur une demande de payement des droits de douane éludés, qui, après avoir constaté que l'une de ces personnes a fait la déclaration d'entrée, déclare irrecevable l'action intentée contre elle au seul motif qu'elle a agi en qualité soit de gérant soit d'administrateur-directeur d'une société commerciale. (Loi générale du 26 août 1822, art. 4, 118 et 232, actuellement arrêté royal du 18 juillet 1977 portant coordination des dispositions relatives aux douanes et accises, confirmé par la loi du 6 juillet 1978, art. 2, 138 et 266, par. 1er.)"
+      ],
+      "abstractNL": [
+        "De aangifte van invoer en de betaling van de invoerrechten moeten worden gedaan door de persoon die in feite invoert, nu de wet geen onderscheid maakt tussen personen die voor eigen rekening handelen en personen die als gemachtigden of aangestelden optreden; niet wettelijk verantwoord is derhalve de beslissing op de rechtsvordering tot betaling van ontdoken douanerechten, die, na te hebben vastgesteld dat één van die personen de aangifte van invoer heeft gedaan, de tegen die persoon ingestelde vordering niet ontvankelijk verklaart op de enkele grond dat hij hetzij als zaakvoerder, hetzij als beheerder-directeur van een handelsvennootschap heeft gehandeld. ( Artt. 4, 118 en 232, Algemene Wet van 26 augustus 1822, thans K.B. van 18 juli 1977 tot coördinering van de bepalingen betreffende de douane en accijnzen, artt. 2, 138 en 266, alinéa 1, bevestigd door de wet van 6 juli 1978. )"
       ]
     }
   },
@@ -1501,6 +2007,25 @@
       ],
       "abstractNL": [
         "Misdrijven, fraudes of overtredingen van de wet in verband met de rechten verschuldigd bij invoer of bij uitvoer worden vastgesteld, dit is geboekt, bij een proces-verbaal opgesteld door daartoe bevoegde personen waarvan, indien de bekeurde bij het opmaken niet aanwezig is, hem een afschrift moet worden toegestuurd met als doel zijn rechten van verdediging te waarborgen en de mededeling van de douaneschuld aan de belastingschuldige te verzekeren (1) (2). (1) Het Hof van Justitie besliste eerder dat de boeking van de douaneschuld een administratieve handeling is die niet noodzakelijk bestaat in de inschrijving in de boeken van het betrokken bedrag door de douaneautoriteit (H.v.J. 11 okt. 2001, C-30/00, Jur. H.v.J. 2001, I, 7513) en dat de lidstaten niet verplicht zijn specifieke regels vast te stellen met betrekking tot de mededeling van de douaneschuld wanneer dit kan gebeuren volgens interne procedureregels van algemene strekking die de nodige garantie bieden (H.v.J. 23 feb. 2006, C-201/04, Jur. H.v.J., 2006, I, 2049). (2) Artt. 217.1, 218.1, 218.3, 221.1 en 221.3, Communautair Douanewetboek zoals van toepassing vóór de wijziging bij Verordening (EG) nr 2700/2000 van het Europees parlement en de Raad van 16 nov. 2000."
+      ]
+    },
+    "ECLI:BE:CASS:1984:ARR.19841009.7": {
+      "court": "CASS",
+      "date": "1984-10-09",
+      "roleNumber": "8718",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19841009.7"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/10/09/sitemap_7.xml"
+      ],
+      "abstractFR": [
+        "L'article 267 de la loi sur les douanes et accises ne fixe aucun délai de forclusion pour la rédaction du procès-verbal constatant les infractions, fraudes et contraventions à la loi."
+      ],
+      "abstractNL": [
+        "Artikel 267 Douane- en Accijnzenwet bepaalt geen vervaltermijn voor het opstellen van de processen-verbaal waarbij de misdrijven, fraudes en overtredingen van de wet worden geconstateerd."
       ]
     }
   },
@@ -1664,6 +2189,44 @@
       "abstractNL": [
         "De artikelen 267 en 271, A.W.D.A., die toelaten telkens wanneer misdrijven of overtredingen van de wet worden vastgesteld een proces-verbaal op te stellen dat binnen vijf dagen ter kennis moet gebracht worden aan de overtreders, bevatten geen beperking in tijd (1). (1) Zie Cass., 9 okt. 1984, AR 8718, nr 104."
       ]
+    },
+    "ECLI:BE:CASS:1988:ARR.19881213.1": {
+      "court": "CASS",
+      "date": "1988-12-13",
+      "roleNumber": "5599BIS",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1988:ARR.19881213.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1988/12/13/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "L'article 271 de la loi sur les douanes et accises n'impose pas l'obligation d'envoyer au prévenu, qui était absent lors de la rédaction du procès-verbal, outre la copie de ce procès-verbal, une copie des documents y annexés."
+      ],
+      "abstractNL": [
+        "Art. 271 Douane en Accijnzenwet houdt niet de verplichting in om aan de bekeurde, die bij het opstellen van het proces-verbaal niet aanwezig was, benevens het afschrift van het proces-verbaal ook nog afschrift toe te sturen van de bescheiden die als bijlagen bij dat proces-verbaal zijn gevoegd."
+      ]
+    },
+    "ECLI:BE:CASS:1985:ARR.19850521.3": {
+      "court": "CASS",
+      "date": "1985-05-21",
+      "roleNumber": "3696",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850521.3"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/05/21/sitemap_6.xml"
+      ],
+      "abstractFR": [
+        "Lorsqu'un prévenu est présent à la saisie mais qu'ayant été invité par les agents des douanes et accises à assister aussi à la rédaction du procès-verbal, il est absent lors de celle-ci, copie du procès-verbal doit lui être notifiée par lettre recommandée à la poste."
+      ],
+      "abstractNL": [
+        "Wanneer de bekeurde bij de bekeuring tegenwoordig is en, door de beambten bij het bestuur van douane en accijnzen uitgenodigd om ook bij de opmaking van het proces-verbaal tegenwoordig te zijn, alsdan afwezig is, geschiedt de kennisgeving van het proces-verbaal aan de bekeurde bij een ter post aangetekende brief."
+      ]
     }
   },
   "272": {
@@ -1722,6 +2285,120 @@
       "abstractNL": [
         "De regel van de bijzondere bewijswaarde van de processen-verbaal van de ambtenaren betreffende de materiële vaststellingen in zake douane en accijnzen belet niet dat de ambtenaren uit de vaststellingen die zij verrichten vermoedens kunnen afleiden die gelden als gewone inlichting voor de rechter (1). (1) Zie Cass., 15 april 1997, AR P.96.1399.N, nr 186."
       ]
+    },
+    "ECLI:BE:CASS:1988:ARR.19881214.10": {
+      "court": "CASS",
+      "date": "1988-12-14",
+      "roleNumber": "6707",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1988:ARR.19881214.10"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1988/12/14/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "La force probante spéciale, que l'article 272 des dispositions générales relatives aux douanes et accises coordonnées le 18 juillet 1977 attribue aux procès-verbaux des agents de cette administration, concerne les constatations matérielles personnelles de ces agents mais non les déductions juridiques qui peuvent en être tirées."
+      ],
+      "abstractNL": [
+        "De bijzondere wettelijke bewijswaarde, die art. 272 Douane en Accijnzenwet aan de processen-verbaal van de beambten van die administratie toekent, geldt voor de door die beambten in persoon gedane materiële vaststellingen, doch niet voor de juridische gevolgtrekkingen die daaruit kunnen worden gemaakt."
+      ]
+    },
+    "ECLI:BE:CASS:1986:ARR.19860528.11": {
+      "court": "CASS",
+      "date": "1986-05-28",
+      "roleNumber": "4852",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1986:ARR.19860528.11"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1986/05/28/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La force probante spéciale que l'article 272 de l'arrêté royal du 18 juillet 1977 portant coordination des dispositions générales relatives aux douanes et accises attribue aux procès-verbaux des agents de cette administration concerne les constatations matérielles personnelles de ces agents mais non les déductions juridiques qui peuvent en être tirées."
+      ],
+      "abstractNL": [
+        "De bijzondere wettelijke bewijswaarde die art. 272 Douanewet en Accijnzenwet ( coörd. K.B. 18 juli 1977 ) aan de processen-verbaal van de ambtenaren van dat bestuur toekent, geldt enkel voor de persoonlijke materiële vaststelling van die ambtenaren maar niet voor de juridische gevolgtrekkingen die daaruit kunnen worden afgeleid."
+      ]
+    },
+    "ECLI:BE:CASS:1986:ARR.19860129.6": {
+      "court": "CASS",
+      "date": "1986-01-29",
+      "roleNumber": "4490",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1986:ARR.19860129.6"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1986/01/29/sitemap_6.xml"
+      ],
+      "abstractFR": [
+        "Le procès-verbal régulièrement dressé par les agents des douanes et accises fait foi en justice, jusqu'à ce que la fausseté en soit prouvée, des constatations matérielles faites par ces agents dans les limites de leur compétence le juge du fond ne peut, dès lors, acquitter un prévenu au seul motif qu' \" il résulte des éléments du dossier de l'instruction faite à l'audience et des pièces déposées que les préventions ne sont pas demeurées établies, un doute subsistant, lequel doit profiter au prévenu \", sans constater que la fausseté des constatations des agents est prouvée."
+      ],
+      "abstractNL": [
+        "Wat de materiële vaststellingen betreft die de beambten binnen de perken van hun bevoegdheid hebben gedaan, verdient het regelmatige proces-verbaal van de beambten van douane en accijnzen volle geloof in rechte tot de valsheid ervan bewezen wordt; de feitenrechter mag derhalve een beklaagde niet vrijspreken op de enkele grond dat \" uit de gegevens van het dossier van het ter zitting gedane onderzoek en uit de neergelegde stukken blijkt dat de telastleggingen niet bewezen zijn gebleven, nu er nog twijfel bestaat die de beklaagde ten goede moet komen \", zonder vast te stellen dat de valsheid van de vaststellingen van de beambten bewezen is."
+      ]
+    },
+    "ECLI:BE:CASS:1985:ARR.19850528.4": {
+      "court": "CASS",
+      "date": "1985-05-28",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1985:ARR.19850528.4"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1985/05/28/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "La force probante spéciale que l'article 272 de la loi générale sur les douanes et accises attribue aux procès-verbaux des agents de cette administration concerne les constatations matérielles personnelles de ces agents mais non les déductions juridiques qui peuvent en être tirées."
+      ],
+      "abstractNL": [
+        "De bijzondere wettelijke bewijswaarde die krachtens art. 272 Douane- en Accijnzenwet aan de processen-verbaal van de beambten van dat bestuur is toegekend, geldt voor de persoonlijke materiële vaststellingen van die beambten, doch niet voor de juridische gevolgtrekkingen die daaruit kunnen worden afgeleid."
+      ]
+    },
+    "ECLI:BE:CASS:1983:ARR.19830907.1": {
+      "court": "CASS",
+      "date": "1983-09-07",
+      "roleNumber": "6763",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1983:ARR.19830907.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1983/09/07/sitemap_4.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, le procès-verbal régulièrement dressé par les agents compétents fait preuve jusqu'à ce que la fausseté en soit prouvée. ( Loi générale sur les douanes et accises, art. 272. )"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen heeft het door de bevoegde beambten regelmatig opgemaakte proces-verbaal wettelijke bewijswaarde totdat de valsheid ervan is bewezen. ( Art. 272 algemene wet inzake douane en accijnzen. )"
+      ]
+    },
+    "ECLI:BE:CASS:1978:ARR.19780613.2": {
+      "court": "CASS",
+      "date": "1978-06-13",
+      "roleNumber": null,
+      "rollNumberSystem": null,
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1978:ARR.19780613.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1978/06/13/sitemap_2.xml"
+      ],
+      "abstractFR": [
+        "La force probante spéciale que l'article 239 de la loi du 26 août 1822 sur les douanes et accises attribue aux procès-verbaux des \"employés\", relatifs aux opérations de ceux-ci et à l'exercice de leurs fonctions, concerne les constatations matérielles personnelles de ces \"employés\", mais non les notions juridiques qui, notamment, nécessitent des déductions tirées d'éléments de fait; la preuve de la résidence principale d'un prévenu doit être apportée suivant le droit commun et, en tant qu'elle se fonde sur des éléments de fait, l'existence de ceux-ci relève de l'appréciation souveraine du juge du fond."
+      ],
+      "abstractNL": [
+        "De bijzondere wettelijke bewijswaarde welke artikel 239 van de wet van 26 augustus 1822 inzake douane en accijnzen toekent aan de processen-verbaal van de ambtenaren wegens hun handelingen en ambtsverrichtingen, geldt voor de persoonlijke materiële vaststellingen van die \"bedienden\", maar niet voor de rechtsbegrippen die met name gevolgtrekkingen uit feitelijke gegevens noodzakelijk maken; het bewijs van het hoofdverblijf van een beklaagde moet volgens het gemeen recht worden geleverd en in zoverre dit bewijs op feitelijke gegevens berust, staan deze ter vrije beoordeling van de feitenrechter."
+      ]
     }
   },
   "273": {
@@ -1754,6 +2431,25 @@
       ],
       "abstractNL": [
         "Het arrest schendt artikel 275, §1, van de douane- en accijnzenwet, wanneer het de burgerlijke rechter in kort geding bevoegd verklaart om kennis te nemen van de vordering tot vrijgave van een beslag dat de administratie der douane en accijnzen heeft gelegd n.a.v. de vervolging van een strafrechtelijke overtreding van de wetten inzake douane en accijnzen."
+      ]
+    },
+    "ECLI:BE:CASS:1990:ARR.19900105.5": {
+      "court": "CASS",
+      "date": "1990-01-05",
+      "roleNumber": "6464",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1990:ARR.19900105.5"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1990/01/05/sitemap_8.xml"
+      ],
+      "abstractFR": [
+        "Lorsque l'administration des douanes et accises, ayant saisi des marchandises, a donné mainlevée sous caution suffisante, l'article 2078, alinéa 2, du Code civil, qui interdit toute clause qui autoriserait le créancier à s'approprier le gage ou à en disposer sans les formalités légales, n'est pas applicable. ( Loi générale sur les douanes et accises, art. 274 et 275. )"
+      ],
+      "abstractNL": [
+        "Wanneer de administratie van douanen en accijnzen goederen heeft aangehaald en die daarna vrijgeeft tegen voldoende borgtocht, is artikel 2078, tweede lid, Burgerlijk Wetboek, dat elk beding verbiedt waarbij de schuldeiser gemachtigd wordt zich het pand toe te eigenen of erover te beschikken zonder inachtneming van de wettelijke vormen, niet toepasselijk. ( Artt. 274 en 275 Douanen en Accijnzenwet. )"
       ]
     }
   },
@@ -2061,6 +2757,63 @@
       "abstractNL": [
         "De rechtsvorderingen wegens overtredingen, fraudes en misdrijven m.b.t geestrijke dranken en het vergunningsrecht, worden ingesteld of vervolgd door het bestuur van Financiën of, in naam van dat bestuur, door het OM, dat ze niet op eigen initiatief instelt, maar niettemin het recht heeft om de overtreder te vervolgen wegens gemeenrechtelijke misdrijven die met de fiscale misdrijven samenhang vertonen."
       ]
+    },
+    "ECLI:BE:CASS:1989:ARR.19890614.5": {
+      "court": "CASS",
+      "date": "1989-06-14",
+      "roleNumber": "5794",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1989:ARR.19890614.5"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1989/06/14/sitemap_6.xml"
+      ],
+      "abstractFR": [
+        "L'action de l'administration des douanes et accises, exercée devant la juridiction répressive et tendant à l'application de la confiscation de biens ayant fait l'objet d'une importation sans déclaration à la taxe sur la valeur ajoutée, est de nature civile. ( Code de la T.V.A., art. 51, alinéa 2, et loi générale sur les douanes et accises, art. 281, alinéa 2. )"
+      ],
+      "abstractNL": [
+        "De door de administratie van douane en accijnzen voor het strafgerecht ingestelde rechtsvordering tot verbeurdverklaring van goederen die zonder aangifte voor de belasting over de toegevoegde waarde zijn ingevoerd, is een burgerrechtelijke vordering. ( Art. 51, alinéa 2, W.B.T.W.; art. 281, alinéa 2, Douane en Accijnzenwet 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1986:ARR.19860527.4": {
+      "court": "CASS",
+      "date": "1986-05-27",
+      "roleNumber": "4918",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1986:ARR.19860527.4"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1986/05/27/sitemap_7.xml"
+      ],
+      "abstractFR": [
+        "Lorsque des biens ont fait l'objet d'une tentative d'importation sans déclaration, en vue d'éluder la taxe sur la valeur ajoutée, et que l'action publique n'est pas mise en mouvement par le ministère public, l'Administration des douanes et accises peut saisir le tribunal correctionnel d'une requête tendant uniquement à la confiscation desdits biens ( Loi générale sur les douanes et accises, art. 281; loi du 3 juillet 1969 créant le Code de la taxe sur la valeur ajoutée, art. 51, alinéa 2 )."
+      ],
+      "abstractNL": [
+        "Wanneer is gepoogd goederen in te voeren zonder aangifte, om de B.T.W. te ontduiken, en het openbaar ministerie geen strafvordering heeft ingesteld, kan de administratie der douane en accijnzen bij de correctionele rechtbank een vordering enkel tot verbeurdverklaring van die goederen aanhangig maken ( Art. 281, Douane- en Accijnzenwet; art. 51, alinéa 2, Wetboek van de Belasting over de Toegevoegde Waarde )."
+      ]
+    },
+    "ECLI:BE:CASS:1987:ARR.19870923.11": {
+      "court": "CASS",
+      "date": "1987-09-23",
+      "roleNumber": "5857",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1987:ARR.19870923.11"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1987/09/23/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, l'action civile de l'administration tendant au payement des droits éludés ne découle pas de l'infraction mais trouve directement son fondement dans la loi qui impose le payement des droits; en vertu de l'article 283 de la loi générale sur les douanes et accises, lorsque les contraventions, fraudes, délits ou crimes visés par les articles 281 et 282 de cette loi donnent lieu au payement de droits ou accises, il est statué sur ceux-ci par la juridiction pénale qui connaît ainsi d'une action civile, indépendante de l'action publique."
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen, vloeit de door het Bestuur in te stellen burgerlijke rechtsvordering tot betaling van ontdoken rechten niet voort uit het misdrijf, maar vindt zij haar rechtstreekse grondslag in de wet die de betaling van de rechten oplegt; wanneer de overtredingen, fraudes, wanbedrijven of misdaden in de artt. 281 en 282 van de Douanewet en Accijnzenwet bedoeld aanleiding geven tot betaling van rechten, behoort krachtens art. 283 van die wet, de kennisneming daarvan tot de bevoegdheid van de strafrechter die aldus, los van de strafvordering, kennis neemt van een burgerlijke rechtsvordering."
+      ]
     }
   },
   "282": {
@@ -2119,6 +2872,25 @@
       ],
       "abstractNL": [
         "Dat de strafrechter bij toepassing van artikel 283 A.W.D.A. ook over de burgerlijke rechtsvordering van de douaneadministratie uitspraak doet, houdt niet in dat deze administratie optreedt als burgerlijke partij en als een burgerlijke partij in de zin van artikel 162bis, tweede lid, Wetboek van Strafvordering kan worden beschouwd; ingeval van afwijzing van die burgerlijke rechtsvordering kan de administratie niet worden veroordeeld tot betaling van een rechtsplegingsvergoeding aan de beklaagde."
+      ]
+    },
+    "ECLI:BE:CASS:1987:ARR.19870923.11": {
+      "court": "CASS",
+      "date": "1987-09-23",
+      "roleNumber": "5857",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1987:ARR.19870923.11"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1987/09/23/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, l'action civile de l'administration tendant au payement des droits éludés ne découle pas de l'infraction mais trouve directement son fondement dans la loi qui impose le payement des droits; en vertu de l'article 283 de la loi générale sur les douanes et accises, lorsque les contraventions, fraudes, délits ou crimes visés par les articles 281 et 282 de cette loi donnent lieu au payement de droits ou accises, il est statué sur ceux-ci par la juridiction pénale qui connaît ainsi d'une action civile, indépendante de l'action publique."
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen, vloeit de door het Bestuur in te stellen burgerlijke rechtsvordering tot betaling van ontdoken rechten niet voort uit het misdrijf, maar vindt zij haar rechtstreekse grondslag in de wet die de betaling van de rechten oplegt; wanneer de overtredingen, fraudes, wanbedrijven of misdaden in de artt. 281 en 282 van de Douanewet en Accijnzenwet bedoeld aanleiding geven tot betaling van rechten, behoort krachtens art. 283 van die wet, de kennisneming daarvan tot de bevoegdheid van de strafrechter die aldus, los van de strafvordering, kennis neemt van een burgerlijke rechtsvordering."
       ]
     }
   },
@@ -2277,6 +3049,120 @@
       "abstractNL": [
         "De door de algemene administratie van de douane en accijnzen ingestelde rechtsvordering tot invordering van door een douane- of accijnsmisdrijf ontdoken rechten of accijnzen als bedoeld in artikel 283 AWDA, is een burgerlijke vordering die weliswaar samengaat met de strafvordering, maar hiervan losstaat aangezien deze zelfstandige burgerlijke vordering niet voortvloeit uit het misdrijf, maar rechtstreeks haar grondslag vindt in de wet die de verplichting tot betaling van rechten en accijnzen oplegt; de omstandigheid dat de algemene administratie van de douane en accijnzen als vervolgende partij in haar verklaring van hoger beroep aangeeft dit rechtsmiddel te richten tegen alle beschikkingen van het beroepen vonnis, maar in het grievenformulier slechts grieven aanvoert tegen beslissingsonderdelen op strafgebied, heeft tot gevolg dat de saisine van het appelgerecht zich niet uitstrekt tot de beschikkingen op de burgerlijke vordering van die administratie; die laatste beslissingsonderdelen zijn niet onafscheidelijk verbonden met de beslissingsonderdelen op strafgebied."
       ]
+    },
+    "ECLI:BE:CASS:1991:ARR.19910904.5": {
+      "court": "CASS",
+      "date": "1991-09-04",
+      "roleNumber": "8985",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1991:ARR.19910904.5"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1991/09/04/sitemap_5.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, l'action civile en recouvrement des droits éludés est une action incidente à l'action répressive, mais totalement disctincte de celle-ci et à laquelle ne sont pas applicables les règles relatives à la prescription de l'action publique; la prescription de l'action publique n'entraîne pas, dès lors, la prescription de l'action civile. ( Dispositions générales relatives aux douanes et accises, art. 283. )"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen is de burgerlijke rechtsvordering tot betaling van de ontdoken rechten een rechtsvordering die samengaat met de strafvordering maar daarvan volledig losstaat en niet onderworpen is aan de regels inzake verjaring van de strafvordering; de verjaring van de strafvordering leidt dus niet tot de verjaring van de burgerlijke rechtsvordering. ( Art. 283 Douane en Accijnzenwet. )"
+      ]
+    },
+    "ECLI:BE:CASS:1990:ARR.19900220.16": {
+      "court": "CASS",
+      "date": "1990-02-20",
+      "roleNumber": "3175",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1990:ARR.19900220.16"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1990/02/20/sitemap_15.xml"
+      ],
+      "abstractFR": [
+        "L'action en recouvrement des droits éludés exercée par l'administration du chef d'infractions visées par les articles 281 et 282 de la loi sur les douanes et accises est une action civile qui est exercée en même temps que l'action publique. ( Loi générale sur les douanes et accises, art. 283. )"
+      ],
+      "abstractNL": [
+        "De rechtsvordering van de administratie tot invordering van de ontdoken rechten naar aanleiding van misdrijven bedoeld in de artt. 281 en 282 Douanen en accijnzenwet is een burgerrechtelijke rechtsvordering die samengaat met de strafvordering. ( Art. 283 Douanen en accijnzenwet. )"
+      ]
+    },
+    "ECLI:BE:CASS:1987:ARR.19870923.11": {
+      "court": "CASS",
+      "date": "1987-09-23",
+      "roleNumber": "5857",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1987:ARR.19870923.11"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1987/09/23/sitemap_11.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, l'action civile de l'administration tendant au payement des droits éludés ne découle pas de l'infraction mais trouve directement son fondement dans la loi qui impose le payement des droits; en vertu de l'article 283 de la loi générale sur les douanes et accises, lorsque les contraventions, fraudes, délits ou crimes visés par les articles 281 et 282 de cette loi donnent lieu au payement de droits ou accises, il est statué sur ceux-ci par la juridiction pénale qui connaît ainsi d'une action civile, indépendante de l'action publique."
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen, vloeit de door het Bestuur in te stellen burgerlijke rechtsvordering tot betaling van ontdoken rechten niet voort uit het misdrijf, maar vindt zij haar rechtstreekse grondslag in de wet die de betaling van de rechten oplegt; wanneer de overtredingen, fraudes, wanbedrijven of misdaden in de artt. 281 en 282 van de Douanewet en Accijnzenwet bedoeld aanleiding geven tot betaling van rechten, behoort krachtens art. 283 van die wet, de kennisneming daarvan tot de bevoegdheid van de strafrechter die aldus, los van de strafvordering, kennis neemt van een burgerlijke rechtsvordering."
+      ]
+    },
+    "ECLI:BE:CASS:1986:ARR.19860909.9": {
+      "court": "CASS",
+      "date": "1986-09-09",
+      "roleNumber": "8653",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1986:ARR.19860909.9"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1986/09/09/sitemap_5.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, le juge pénal, lorsqu'il acquitte le prévenu, doit néanmoins statuer sur l'action civile en payement de droits exigibles dont il a été saisi en même temps que de la poursuite pénale. ( Arrêté royal du 18 juillet 1977, portant coordination des dispositions générales relatives aux douanes et accises, art. 283. ) (Solution implicite)"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen moet de strafrechter, wanneer hij de beklaagde vrijspreekt, niettemin uitspraak doen op de burgerlijke rechtsvordering tot betaling van opeisbare rechten, die terzelfder tijd als de strafvordering bij hem aanhangig is gemaakt ( Art. 283 K.B. 18 juli 1977 houdende coördinatie van de algemene bepalingen inzake douane en accijnzen ) ( Impliciet )."
+      ]
+    },
+    "ECLI:BE:CASS:1980:ARR.19801223.1": {
+      "court": "CASS",
+      "date": "1980-12-23",
+      "roleNumber": "6097",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1980:ARR.19801223.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1980/12/23/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, le juge répressif, lorsqu'il acquitte le prévenu, doit néanmoins statuer sur l'action civile en payement des droits éludés dont il a été saisi en même temps que de la poursuite pénale. ( Loi générale sur les douanes et accises, coordonnée par l'arrêté royal du 18 juillet 1977, art. 283. )"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen is de strafrechter die de verdachte vrijspreekt, niettemin verplicht uitspraak te doen op de burgerlijke vordering tot betaling van de ontdoken rechten, die samen met de strafvordering bij hem aanhangig is gemaakt. ( Art. 283, wet van 26 augustus 1822, gecoördineerd bij K.B. van 18 juli 1977. )"
+      ]
+    },
+    "ECLI:BE:CASS:1982:ARR.19820512.2": {
+      "court": "CASS",
+      "date": "1982-05-12",
+      "roleNumber": "6465",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1982:ARR.19820512.2"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1982/05/12/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "En matière de douanes et accises, le juge pénal, lorsqu'il acquitte le prévenu, doit néanmoins statuer sur l'action civile en payement des droits dont il a été saisi en même temps que de la poursuite pénale. (Arrêté royal du 18 juillet 1977, portant coordination des dispositions générales relatives aux douanes et accises, art. 283.)"
+      ],
+      "abstractNL": [
+        "Inzake douane en accijnzen moet de strafrechter, wanneer hij de beklaagde vrijspreekt, niettemin uitspraak doen op de burgerlijke rechtsvordering tot betaling van de rechten, waarvan hij tegelijk met de strafvordering kennis heeft genomen <2>. (Art. 283 K.B. 18 juli 1977 houdende coördinatie van de algemene bepalingen inzake douane en accijnzen.)"
+      ]
     }
   },
   "284": {
@@ -2334,6 +3220,27 @@
       "abstractFR": null,
       "abstractNL": [
         "De artikelen 279 tot en met 285 AWDA regelen onder meer de navorderingen wegens overtredingen, fraudes en misdrijven inzake douane en accijnzen en bij afwezigheid van een door de AWDA specifiek bepaalde verjaringstermijn is de verjaringstermijn voor rechtsvorderingen van het burgerlijk recht toepasselijk (1); uit de bepalingen van de artikelen 2262bis, § 1, oud Burgerlijk Wetboek, ingevoegd bij wet van 10 juni 1998 tot wijziging van sommige bepalingen betreffende de verjaring (2), artikel 10 van deze wet en artikel 2244, § 1, eerste en tweede lid, oud Burgerlijk Wetboek (3), volgt dat de navorderingen wegens overtredingen, fraudes en misdrijven inzake douane en accijnzen die zich hebben voorgedaan vóór 27 juli 1998, vanaf die datum onderworpen zijn aan een verjaringstermijn van tien jaar, alsook dat die termijn gestuit blijft zolang over de door de algemene administratie van de douane en accijnzen ingestelde fiscale rechtsvordering geen definitieve rechterlijke uitspraak is gedaan (4) en het Unierechtelijk vereiste van de tijdige mededeling van een ontstane douaneschuld aan de douaneschuldenaar, dat enkel een navorderingstermijn en geen verjaringstermijn inhoudt, laat niet toe anders te oordelen (5). (1) Cass. 11 september 2014, AR F.13.0101.F, AC 2014, nr. 513 met concl. van advocaat-generaal A. HENKES . op datum in Pas; Cass. 19 april 2012, AR F.11.0017.N, AC 2012, nr. 238 met concl. van advocaat-generaal D. THIJS; Cass. 8 november 2011, AR P.10.1747.N, AC 2011, nr. 601; Cass. 26 februari 2008, AR P.07.1543.N, AC 2008, nr. 130; Cass. 26 februari 2008, AR P.06.1518.N, AC 2008, nr. 129. (2) BS 17 juni 1998, in werking getreden op 27 juli 1998. De vroegere algemene 30-jarige verjaringstermijn voor alle burgerlijke rechtsvorderingen werd door de wetgever van 1998 als te lang ervaren en diende te worden aangepast aan het gewijzigde economische leven en de snellere communicatie. (3) Cass. 19 september 2016, AR C.16.0021.F, AC 2016, nr. 504 m.b.t. de stuiting van de verjaring door een dagvaarding voor het gerecht. (4) In deze zaak heeft het Hof bij tussenarrest van 30 april 2024 de heropening van de debatten bevolen teneinde de partijen toe te laten standpunt in te nemen over een mogelijke substitutie van motieven. De feiten in deze zaak dateerden van de periode november 1988 tot maart 1990. (5) De alsdan toepasselijke bepalingen van het Unierecht betreffen de Verordening 1679/79 van de Raad van 24 juli 1979 inzake navordering van de rechten bij invoer of bij uitvoer die niet van de belastingschuldige zijn opgeëist voor goederen welke zijn aangegeven voor een douaneregeling waaruit de verplichting tot betaling van dergelijke rechten voortvloeide. Zie Cass. 19 april 2012, AR F.11.0017.N, AC 2012, nr. 238."
+      ]
+    }
+  },
+  "292": {
+    "ECLI:BE:CASS:1983:ARR.19830607.1": {
+      "court": "CASS",
+      "date": "1983-06-07",
+      "roleNumber": "6763",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1983:ARR.19830607.1"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1983/06/07/sitemap_1.xml"
+      ],
+      "abstractFR": [
+        "Lorsque, en matière de douanes et accises, un procès-verbal régulier de l'administration contient une constatation matérielle faite par les agents verbalisants dans les limites de leurs attributions, ce procès-verbal fait foi de cette constatation jusqu'à ce que la fausseté en soit légalement prouvée. (Loi générale sur les douanes et accises, art. 292)."
+      ],
+      "abstractNL": [
+        "Wanneer inzake douane en accijnzen een regelmatig proces-verbaal van de ambtenaren van douane en accijnzen een materiële vaststelling bevat die de bekeurders binnen de grenzen van hun bevoegdheden hebben gedaan, levert dat proces-verbaal volledig bewijs op van die vaststelling, totdat de valsheid ervan bewezen is. (Art. 292 Algemene wet inzake douane en accijnzen.)"
       ]
     }
   },
@@ -2503,6 +3410,46 @@
       ],
       "abstractNL": [
         "Artikel 324 Douane en accijnzenwet vereist niet dat de douaneambtenaren die exploten of justitiële verrichtingen doen, bij die gelegenheid bewijzen dat zij douaneambtenaren zijn of daartoe gemachtigd zijn en de eed hebben afgelegd."
+      ]
+    },
+    "ECLI:BE:CASS:1991:ARR.19911009.10": {
+      "court": "CASS",
+      "date": "1991-10-09",
+      "roleNumber": "9090",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1991:ARR.19911009.10"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1991/10/09/sitemap_10.xml"
+      ],
+      "abstractFR": [
+        "Les actions du chef des infractions aux dispositions légales concernant les débits de boissons fermentées et à la loi sur le débit de boissons spiritueuses et sur la taxe de patente sont portées devant les juridictions correctionnelles conformément au Code d'instruction criminelle sur la base de citations qui pourront être effectuées au même titre par les huissiers de justice et les agents de l'administration. ( Loi générale sur les douanes et accises (A.R. du 18 juillet 1977, confirmé par Loi du 6 juillet 1978, art. 1er), art. 281 et 324; A.R. du 3 avril 1953, art. 43; Loi du 28 décembre 1983, art. 22. )"
+      ],
+      "abstractNL": [
+        "De rechtsvorderingen wegens overtreding van de wetsbepalingen inzake de slijterijen van gegiste dranken en van de wet betreffende het verstrekken van sterke drank en het vergunningsrecht worden, overeenkomstig het Wetboek van Strafvordering, voor de correctionele rechtbanken gebracht door middel van dagvaardingen die zowel door gerechtsdeurwaarders als door ambtenaren van de administratie kunnen worden uitgebracht. ( Artt. 281 en 324 Douane en Accijnzenwet (K.B. van 18 juli 1977, bekrachtigd bij wet van 6 juli 1978, art. 1); art. 43 K.B. van 3 april 1953; art. 22 Wet van 28 december 1983. )"
+      ]
+    }
+  },
+  "329": {
+    "ECLI:BE:CASS:1984:ARR.19841121.10": {
+      "court": "CASS",
+      "date": "1984-11-21",
+      "roleNumber": "3823",
+      "rollNumberSystem": "unknown",
+      "matterFromRollNumber": null,
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:1984:ARR.19841121.10"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/1984/11/21/sitemap_10.xml"
+      ],
+      "abstractFR": [
+        "Ne peut être prononcée avec sursis l'amende prévue par l'article 329 de la loi générale sur les douanes et accises à charge de celui qui empêche l'exécution des fonctions des agents des douanes, cette amende étant établie pour assurer la perception des droits fiscaux. (Loi du 29 juin 1964, art. 8, alinéa 4.)"
+      ],
+      "abstractNL": [
+        "Veroordeling met uitstel is niet van toepassing op de geldboete bij art. 328 Douane en Accijnzenwet bepaald ten laste van degene die de uitvoering van het ambt van douanebeambte verhindert, daar die geldboete wordt opgelegd om de inning van fiscale rechten te verzekeren. (Art. 8, alinéa 4, wet van 29 juni 1964.)"
       ]
     }
   },

@@ -23,6 +23,7 @@ const LATIN_SUFFIXES = { bis: 0.1, ter: 0.2, quater: 0.3, quinquies: 0.4, sexies
 function parseArticleTuple(article) {
   if (!article) return null;
   const s = String(article);
+  if (/^\d+(?:\.\d+)+$/.test(s)) return s.split('.').map(Number);
   const m = s.match(/^(\d+)(?:\/(\d+))?(.*)$/);
   if (!m) return null;
   const base = parseInt(m[1], 10);
@@ -36,8 +37,11 @@ function parseArticleTuple(article) {
  * Compare two article tuples. Returns negative if a < b, 0 if equal, positive if a > b.
  */
 function compareArticles(a, b) {
-  if (a[0] !== b[0]) return a[0] - b[0];
-  return a[1] - b[1];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const difference = (a[i] || 0) - (b[i] || 0);
+    if (difference) return difference;
+  }
+  return 0;
 }
 
 /**
@@ -115,6 +119,11 @@ export function correctEliByDate(eli, article, rawTextDate) {
   const found = findSplitTextByEli(eli);
   if (!found) return eli;
 
+  // A single link can cover several volumes issued on the same day,
+  // e.g. Judicial Code articles 11 and 962.
+  if (found.splitText.parts.every(part => extractDateFromEli(part.eli) === rawTextDate)) {
+    return findEliForArticle(found.splitText, article) || eli;
+  }
   const eliDate = extractDateFromEli(eli);
   if (!eliDate || eliDate === rawTextDate) return eli;
 

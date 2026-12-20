@@ -1,4 +1,5 @@
 import chalk from 'chalk';
+import { applicableConstitution, verifiedBasis } from './verified_bases.js';
 import { logInfo, logWarn, logSuccess, timestamp } from './logger.js';
 import { loadDataFile, saveDataFile, loadMissingEliFile, saveMissingEliFile, appendMissingEli } from './storage.js';
 import { eliToFilename, normalizeEliToFrench, normalizeCgiUrl, normalizeArticleNumber, extractDateFromBasisText } from './utils.js';
@@ -46,40 +47,51 @@ function metadataValue(incoming, existing, key) {
     : (existing[key] ?? null);
 }
 
+export function mergeJudgement(data, article, judgement, entry, sitemapUrl) {
+  if (!data[article]) {
+    data[article] = {};
+  }
+
+  // Merge with any existing entry so that abstracts accumulated across
+  // successive sitemaps or multiple fiches sharing the same ELI+article
+  // are never lost.  Abstracts are stored as deduplicated arrays.
+  const existing = data[article][judgement.ecli] || {};
+  data[article][judgement.ecli] = {
+    ...existing,
+    court: judgement.court,
+    date: judgement.judgementDate,
+    roleNumber: judgement.roleNumber ?? existing.roleNumber ?? null,
+    rollNumberSystem: metadataValue(judgement, existing, 'rollNumberSystem'),
+    matterFromRollNumber: metadataValue(judgement, existing, 'matterFromRollNumber'),
+    judgementUrls: mergeArrays(existing.judgementUrls, judgement.judgementUrls || judgement.judgementUrl),
+    sitemap: mergeArrays(existing.sitemap, sitemapUrl),
+    abstractFR: mergeArrays(existing.abstractFR, entry.abstractFR),
+    abstractNL: mergeArrays(existing.abstractNL, entry.abstractNL),
+  };
+}
+
 export function storeJudgementData(judgement, abstractToBasesMap, sitemapUrl) {
+  let saved = 0;
   // abstractToBasesMap: array of { abstractFR?, abstractNL?, legalBases: [{article, eli}] }
 
   for (const entry of abstractToBasesMap) {
     for (const base of entry.legalBases) {
-      if (!base.eli) continue;
+      if (!base.eli || !base.article) continue;
+      if (!applicableConstitution(base.eli, judgement.judgementDate)) {
+        logWarn(`Skipping Constitution version outside judgement date for ${judgement.ecli}`);
+        continue;
+      }
 
       const filename = eliToFilename(base.eli);
       const data = loadDataFile(filename);
 
-      if (!data[base.article]) {
-        data[base.article] = {};
-      }
-
-      // Merge with any existing entry so that abstracts accumulated across
-      // successive sitemaps or multiple fiches sharing the same ELI+article
-      // are never lost.  Abstracts are stored as deduplicated arrays.
-      const existing = data[base.article][judgement.ecli] || {};
-      data[base.article][judgement.ecli] = {
-        court: judgement.court,
-        date: judgement.judgementDate,
-        roleNumber: judgement.roleNumber ?? existing.roleNumber ?? null,
-        rollNumberSystem: metadataValue(judgement, existing, 'rollNumberSystem'),
-        matterFromRollNumber: metadataValue(judgement, existing, 'matterFromRollNumber'),
-        judgementUrls: mergeArrays(existing.judgementUrls, judgement.judgementUrls || judgement.judgementUrl),
-        sitemap: mergeArrays(existing.sitemap, sitemapUrl),
-        abstractFR: mergeArrays(existing.abstractFR, entry.abstractFR),
-        abstractNL: mergeArrays(existing.abstractNL, entry.abstractNL),
-      };
-
+      mergeJudgement(data, base.article, judgement, entry, sitemapUrl);
+      saved++;
       logInfo(chalk.gray(`${timestamp()}       Saved | article="${base.article}" | ${filename} | ecli=${judgement.ecli}`));
       saveDataFile(filename, data);
     }
   }
+  return saved;
 }
 
 export function recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl) {
@@ -91,6 +103,13 @@ export function recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl) 
     if (!entry.missingEliBases || entry.missingEliBases.length === 0) continue;
 
     for (const missing of entry.missingEliBases) {
+      const verified = verifiedBasis(missing.rawLegalBasisText, {
+        ...missing, date: judgement.judgementDate, abstractFR: entry.abstractFR, abstractNL: entry.abstractNL,
+      });
+      if (verified) {
+        resolvedMissingEli += storeJudgementData(judgement, [{ ...entry, legalBases: [verified] }], sitemapUrl);
+        continue;
+      }
       // ── 1. Try split_texts.json first ──────────────────────────────────────
       // Many split codes (ancien Code civil, Gerechtelijk Wetboek, …) have
       // their ELIs broken down by article range; resolve directly when possible.
@@ -117,16 +136,16 @@ export function recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl) 
       const knownEntry = loadMissingEliFile()[missing.rawLegalBasisText];
       if (knownEntry && knownEntry.eli) {
         const normalizedEli = normalizeLegalBasisEli(knownEntry.eli);
-        if (normalizedEli) {
+        if (normalizedEli && applicableConstitution(normalizedEli, judgement.judgementDate)) {
           const article = normalizeArticleNumber(
             (knownEntry.article != null ? String(knownEntry.article) : null) ?? missing.article ?? ''
           );
-          storeJudgementData(judgement, [{
+          resolvedMissingEli += storeJudgementData(judgement, [{
             abstractFR: entry.abstractFR || null,
             abstractNL: entry.abstractNL || null,
             legalBases: [{ article, eli: normalizedEli }],
           }], sitemapUrl);
-          resolvedMissingEli++;
+
           continue;
         }
       }
@@ -154,11 +173,12 @@ export function recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl) 
     logSuccess(`✔ Resolved ${resolvedSplitTexts} missing ELI(s) via split_texts.json`);
   }
   if (resolvedMissingEli > 0) {
-    logSuccess(`✔ Resolved ${resolvedMissingEli} previously-missing ELI(s) from missing_eli.json`);
+    logSuccess(`✔ Resolved ${resolvedMissingEli} missing ELI(s) from verified references`);
   }
   if (recorded > 0) {
     logWarn(`⚠ Recorded ${recorded} legal basis element(s) without ELI into missing_eli.json`);
   }
+  return resolvedSplitTexts + resolvedMissingEli;
 }
 
 function normalizeLegalBasisEli(eli) {
@@ -249,6 +269,7 @@ export async function processMissingEliFile() {
     // Check if this entry is a split text — route each element to the correct ELI part
     const splitText = findSplitText(key);
 
+    const pending = [];
     for (const element of item.elements) {
       const judgement = {
         ecli: element.ecli,
@@ -270,16 +291,17 @@ export async function processMissingEliFile() {
         if (correctEli) eli = correctEli;
       }
 
-      storeJudgementData(judgement, [{
+      const saved = storeJudgementData(judgement, [{
         abstractFR: element.abstractFR || null,
         abstractNL: element.abstractNL || null,
         legalBases: [{ article, eli }],
       }], element.sitemap);
 
-      reintegratedElements++;
+      if (saved) reintegratedElements++;
+      else pending.push(element);
     }
 
-    item.elements = [];
+    item.elements = pending;
     processedKeys++;
   }
 

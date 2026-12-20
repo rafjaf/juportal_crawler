@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { logInfo, logWarn, logError, logSuccess, timestamp } from './logger.js';
 import { saveSettings } from './storage.js';
+import { matchesBasis } from './basis.js';
 import { textSimilarity } from './utils.js';
 import { parseSitemapXml } from './sitemap.js';
 import { fetchJudgementHtml, parseJudgementHtml } from './judgement.js';
@@ -15,7 +16,6 @@ import { appendParseError, appendLogEntry, appendNoLegalBasis } from './storage.
  *
  * Returns a discriminated result object:
  *   { type: 'error',    message }
- *   { type: 'empty'  }
  *   { type: 'skip',    judgement }
  *   { type: 'filtered', judgement }
  *   { type: 'no-bases', judgement }
@@ -25,18 +25,13 @@ import { appendParseError, appendLogEntry, appendNoLegalBasis } from './storage.
  */
 export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNumberSystem = null } = {}) {
   // ── 1. Parse the sitemap XML (one network round-trip) ─────────────────────
-  const allUnextractable = [];
+  const allUnextractable = new Set();
   let judgement;
   try {
     judgement = await parseSitemapXml(sitemapUrl);
   } catch (err) {
     logError(`✖ Failed to parse sitemap ${sitemapUrl}: ${err.message}`);
     return { type: 'error', message: err.message };
-  }
-
-  if (!judgement) {
-    logWarn(`⚠ Empty sitemap: ${sitemapUrl}`);
-    return { type: 'empty' };
   }
 
   if (judgement.skipped) {
@@ -64,22 +59,17 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
   logInfo(`${timestamp()}     Abstracts: FR=${judgement.abstractsFR.length}, NL=${judgement.abstractsNL.length} | Legal bases: ${judgement.legalBases.length}`);
 
   const xmlMissingEli = judgement.legalBasesWithoutEli || [];
-  if (judgement.legalBases.length === 0 && xmlMissingEli.length === 0) {
-    logWarn(`⚠ No legal bases found for ${judgement.ecli} — skipping data export`);
-    appendNoLegalBasis({
-      ecli: judgement.ecli,
-      court: judgement.court,
-      date: judgement.judgementDate,
-      url: judgement.judgementUrl,
-      urls: judgement.judgementUrls,
-      roleNumber: judgement.roleNumber || null,
-      rollNumberSystem: judgement.rollNumberSystem,
-      matterFromRollNumber: judgement.matterFromRollNumber,
-      sitemap: sitemapUrl,
-    });
+  for (const raw of judgement.unextractable) allUnextractable.add(raw);
+  const noXmlBases = !judgement.legalBases.length && !xmlMissingEli.length;
+  const hasAbstract = [...judgement.abstractsFR, ...judgement.abstractsNL].some(
+    text => !/^(?:pas encore disponible|nog niet beschikbaar)[.!]?$/i.test(text)
+  );
+  if (noXmlBases && !allUnextractable.size && (!hasAbstract || !judgement.judgementUrl)) {
+    // A separate throttled review checks these pages without making a
+    // second request for every placeholder in the scheduled crawl.
     return { type: 'no-bases', judgement };
   }
-  if (judgement.legalBases.length === 0) {
+  if (judgement.legalBases.length === 0 && xmlMissingEli.length) {
     logWarn(`⚠ No legal bases with ELI for ${judgement.ecli} — will record ${xmlMissingEli.length} missing ELI entry(s)`);
   }
 
@@ -88,7 +78,7 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
   const totalAbstracts = Math.max(judgement.abstractsFR.length, judgement.abstractsNL.length);
 
   if (totalAbstracts <= 1) {
-    let resolvedBases = [...judgement.legalBases];
+    const resolvedBases = [...judgement.legalBases];
     let stillMissingEliBases = [...xmlMissingEli];
 
     // Download the HTML page when: (a) XML is missing ELI links (HTML often carries
@@ -98,37 +88,38 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
     const hasNoXmlAbstract = judgement.abstractsFR.length === 0 && judgement.abstractsNL.length === 0;
     const fetchForMotsLibres = hasNoXmlAbstract && judgement.hasXmlDescriptions;
     let htmlFiche = null;
-    if (xmlMissingEli.length > 0 || fetchForMotsLibres) {
-      const reason = xmlMissingEli.length > 0 ? 'Missing ELI(s) in XML' : 'No XML abstract';
+    if (noXmlBases || xmlMissingEli.length > 0 || fetchForMotsLibres || allUnextractable.size) {
+      const reason = fetchForMotsLibres ? 'No XML abstract' : 'Incomplete XML legal bases';
       logInfo(`${timestamp()}     ${chalk.yellow(reason)} → downloading judgement page...`);
       try {
         const html = await fetchJudgementHtml(judgement.judgementUrl);
         const { fiches, unextractable: ux1 } = parseJudgementHtml(html);
-        allUnextractable.push(...ux1);
-        htmlFiche = fiches[0] || null;
-
-        if (xmlMissingEli.length > 0) {
-          const htmlBases = fiches.flatMap(f => f.legalBases);
-          const resolvedFromHtml = [];
-          const stillMissing = [];
-
-          for (const missing of xmlMissingEli) {
-            const htmlMatch = htmlBases.find(hb =>
-              hb.eli && hb.article === missing.article
-            );
-            if (htmlMatch) {
-              resolvedFromHtml.push({ article: missing.article, eli: htmlMatch.eli });
-              logInfo(chalk.gray(`${timestamp()}       Resolved ELI from HTML | article="${missing.article}" | eli=${htmlMatch.eli}`));
-            } else {
-              stillMissing.push(missing);
-            }
+        for (const text of ux1) allUnextractable.add(text);
+        // With no XML summary, distinct HTML fiches cannot share the
+        // first fiche's abstract. Keep each row with its own text.
+        if (hasNoXmlAbstract && noXmlBases && fiches.length > 1) {
+          const mapped = fiches.filter(f => f.legalBases.length || f.missingEliBases.length).map(f => ({
+            abstractFR: (f.language === 'fr' && f.abstract) || f.motsLibresFR || null,
+            abstractNL: (f.language === 'nl' && f.abstract) || f.motsLibresNL || null,
+            legalBases: f.legalBases,
+            missingEliBases: f.missingEliBases,
+          }));
+          if (mapped.length) {
+            return { type: 'save', judgement, abstractToBasesMap: mapped, unextractable: allUnextractable };
           }
-
-          resolvedBases = [...resolvedBases, ...resolvedFromHtml];
-          stillMissingEliBases = stillMissing;
-
-          if (resolvedFromHtml.length > 0) {
-            logInfo(`${timestamp()}     Resolved ${resolvedFromHtml.length} missing ELI(s) from judgement page`);
+        }
+        htmlFiche = fiches.length === 1 ? fiches[0] : null;
+        const htmlBases = fiches.flatMap(f => f.legalBases);
+        for (const base of htmlBases) {
+          if (!resolvedBases.some(b => b.eli === base.eli && b.article === base.article)) {
+            resolvedBases.push(base);
+          }
+        }
+        stillMissingEliBases = xmlMissingEli.filter(m => !resolvedBases.some(b => matchesBasis(m, b)));
+        for (const m of fiches.flatMap(f => f.missingEliBases)) {
+          if (!resolvedBases.some(b => matchesBasis(m, b)) &&
+              !stillMissingEliBases.some(x => x.article === m.article && x.rawLegalBasisText === m.rawLegalBasisText)) {
+            stillMissingEliBases.push(m);
           }
         }
       } catch (err) {
@@ -136,9 +127,12 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
       }
     }
 
+    if (noXmlBases && !resolvedBases.length && !stillMissingEliBases.length) {
+      return { type: 'no-bases', judgement, unextractable: allUnextractable };
+    }
     abstractToBasesMap = [{
-      abstractFR: judgement.abstractsFR[0] || htmlFiche?.motsLibresFR || null,
-      abstractNL: judgement.abstractsNL[0] || htmlFiche?.motsLibresNL || null,
+      abstractFR: judgement.abstractsFR[0] || (htmlFiche?.language === 'fr' && htmlFiche.abstract) || htmlFiche?.motsLibresFR || null,
+      abstractNL: judgement.abstractsNL[0] || (htmlFiche?.language === 'nl' && htmlFiche.abstract) || htmlFiche?.motsLibresNL || null,
       legalBases: resolvedBases,
       missingEliBases: stillMissingEliBases,
     }];
@@ -148,7 +142,7 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
     try {
       const html = await fetchJudgementHtml(judgement.judgementUrl);
       const { fiches, unextractable: ux2 } = parseJudgementHtml(html);
-      allUnextractable.push(...ux2);
+      for (const text of ux2) allUnextractable.add(text);
       const fichesWithData = fiches.filter(f => (f.legalBases.length > 0) || (f.missingEliBases && f.missingEliBases.length > 0));
 
       if (fichesWithData.length === 0) {
@@ -158,7 +152,7 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
           abstractFR: judgement.abstractsFR.join(' | '),
           abstractNL: judgement.abstractsNL.join(' | '),
           legalBases: judgement.legalBases,
-          missingEliBases: [],
+          missingEliBases: xmlMissingEli,
         }];
       } else {
         abstractToBasesMap = [];
@@ -190,12 +184,34 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
             logWarn(`⚠ Low confidence abstract match (score=${bestScore.toFixed(2)}) for fiche in ${judgement.ecli}`);
           }
 
+          if (fiche.language === 'fr') abstractFR ||= fiche.abstract || null;
+          if (fiche.language === 'nl') abstractNL ||= fiche.abstract || null;
+          // A fiche may lack its hyperlink even when XML supplies it.
+          const legalBases = [...fiche.legalBases];
+          const missingEliBases = fiche.missingEliBases.filter(m => {
+            const matches = judgement.legalBases.filter(b => matchesBasis(m, b));
+            if (matches.length !== 1) return true;
+            legalBases.push(matches[0]);
+            return false;
+          });
           abstractToBasesMap.push({
             abstractFR,
             abstractNL,
-            legalBases: fiche.legalBases,
-            missingEliBases: fiche.missingEliBases || [],
+            legalBases,
+            missingEliBases,
           });
+        }
+        // Keep orphaned XML references visible without inventing a fiche.
+        const linked = abstractToBasesMap.flatMap(f => f.legalBases);
+        const missing = abstractToBasesMap.flatMap(f => f.missingEliBases);
+        for (const b of judgement.legalBases) {
+          if (!linked.some(x => x.eli === b.eli && x.article === b.article)) allUnextractable.add(b.rawText);
+        }
+        for (const m of xmlMissingEli) {
+          if (!linked.some(x => matchesBasis(m, x)) &&
+              !missing.some(x => x.article === m.article && x.rawLegalBasisText === m.rawLegalBasisText)) {
+            allUnextractable.add(m.legalBasisFR || m.legalBasisNL || m.rawLegalBasisText);
+          }
         }
         logSuccess(`✔ Parsed ${fiches.length} fiches (${fichesWithData.length} with legal bases data) from judgement page`);
       }
@@ -206,11 +222,14 @@ export async function fetchSitemapResult(sitemapUrl, { knownEclis = null, rollNu
         abstractFR: judgement.abstractsFR.join(' | '),
         abstractNL: judgement.abstractsNL.join(' | '),
         legalBases: judgement.legalBases,
-        missingEliBases: [],
+        missingEliBases: xmlMissingEli,
       }];
     }
   }
 
+  if (!abstractToBasesMap.some(f => f.legalBases.length || f.missingEliBases.length)) {
+    return { type: 'no-bases', judgement, unextractable: allUnextractable };
+  }
   return { type: 'save', judgement, abstractToBasesMap, unextractable: allUnextractable };
 }
 
@@ -237,7 +256,18 @@ export function commitSitemapResult(result, sitemapUrl, settings, counters, { ma
     return false;
   }
 
-  if (result.type === 'empty' || result.type === 'no-bases' || result.type === 'filtered') {
+  for (const raw of result.unextractable || []) appendParseError(sitemapUrl, raw);
+  if (result.type === 'no-bases') {
+    const j = result.judgement;
+    logWarn(`⚠ No legal bases found for ${j.ecli} — skipping data export`);
+    appendNoLegalBasis({
+      ecli: j.ecli, court: j.court, date: j.judgementDate,
+      url: j.judgementUrl, urls: j.judgementUrls, roleNumber: j.roleNumber,
+      rollNumberSystem: j.rollNumberSystem, matterFromRollNumber: j.matterFromRollNumber,
+      sitemap: sitemapUrl,
+    });
+  }
+  if (result.type === 'no-bases' || result.type === 'filtered') {
     markDone();
     return true;
   }
@@ -249,16 +279,14 @@ export function commitSitemapResult(result, sitemapUrl, settings, counters, { ma
   }
 
   // type === 'save'
-  const { judgement, abstractToBasesMap, unextractable = [] } = result;
-  for (const rawText of unextractable) {
-    appendParseError(sitemapUrl, rawText);
-  }
-  recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl);
-
+  const { judgement, abstractToBasesMap } = result;
   try {
-    storeJudgementData(judgement, abstractToBasesMap, sitemapUrl);
-    counters.savedJudgements++;
-    logSuccess(`✔ Saved data for ${judgement.ecli}`);
+    const resolved = recordMissingEliData(judgement, abstractToBasesMap, sitemapUrl);
+    const saved = storeJudgementData(judgement, abstractToBasesMap, sitemapUrl);
+    if (resolved || saved) {
+      counters.savedJudgements++;
+      logSuccess(`✔ Saved data for ${judgement.ecli}`);
+    }
 
     // Append log entry when --log is active
     if (log) {

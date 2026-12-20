@@ -80,32 +80,14 @@ export function parseArticleNumbers(raw, rawLegalBasisText = '') {
 
   const intl = isInternationalInstrument(rawLegalBasisText);
 
-  // Split multi-article references like "26 et 31" / "26 en 31" / "17, 27 en 37".
-  // Both branches now require 2+ digits on the right-hand side so that
-  // sub-item qualifiers such as "al. 1er et 2" or "1°, 4°, 5° et 12°" are not
-  // mistaken for separate article numbers.
+  // Plain lists can descend and include single digits. In qualified
+  // references keep separators inside e.g. "al. 1er et 2" intact.
+  const plainList = /^\d+(?:(?:,\s*|\s+(?:et|en)\s+)\d+)+$/i.test(text);
   const chunks = text
-    .split(/(?:,\s*(?=[0-9]{2,})|\s+(?:et|en)\s+(?=[0-9]{2,}))/i)
+    .split(plainList ? /,\s*|\s+(?:et|en)\s+/i : /,\s*(?=\d{2,})|\s+(?:et|en)\s+(?=\d{2,})/i)
     .map(chunk => normalizeArticleNumber(chunk, intl))
     .filter(Boolean);
-
-  // Keep unique values in original order
-  const unique = [...new Set(chunks)];
-
-  // Articles in a legal basis are typically listed in ascending order.
-  // Filter out any purely-numeric article that is smaller than the last
-  // accepted numeric article — such entries are sub-paragraph qualifiers
-  // (§, al., lid) that were not caught earlier.
-  let lastNumeric = 0;
-  return unique.filter(art => {
-    const n = parseInt(art, 10);
-    if (!isNaN(n) && String(n) === art) {
-      // Purely numeric article
-      if (n < lastNumeric) return false;
-      lastNumeric = n;
-    }
-    return true;
-  });
+  return [...new Set(chunks)];
 }
 
 /**
@@ -134,6 +116,7 @@ export function normalizeArticleNumber(art, isInternational = false) {
   // Reject sub-paragraph qualifiers: § N, al. N, alinéa N, lid N
   // These denote paragraphs/alineas, not article numbers.
   const trimmed = (art || '').trim();
+  if (trimmed === 'general') return trimmed;
   if (/^(?:§|al\.|alin[ée]a|lid)\s/i.test(trimmed)) return '';
 
   // Strip sub-paragraph qualifiers after a comma ("14, § 7" → "14")
@@ -301,6 +284,8 @@ export function extractOldStyleArticle(text) {
 
   // ── With date: DD-MM-YYYY - <remainder> ────────────────────────────────
   const withDateMatch = text.match(/\d{2}-\d{2}-\d{4}\s*-\s*(.+)$/);
+  const suffixed = oldSuffixedArticle(text);
+  if (suffixed) return suffixed;
   if (withDateMatch) {
     return _parseOldStyleRemainder(withDateMatch[1].trim());
   }
@@ -341,10 +326,12 @@ export function extractOldStyleArticle(text) {
  */
 export function extractOldStyleArticleWithEli(text) {
   if (!text) return null;
+  const suffixed = oldSuffixedArticle(text);
+  if (suffixed) return suffixed;
   // Require: DATE - ARTICLE_PART - COUNTER (two segments after the date).
   // The counter may be followed by any trailing text (FR: "Lien ELI ...",
   // NL: "ELI link ...", or nothing at all).
-  const m = text.match(/\d{2}-\d{2}-\d{4}\s*-\s*(.+?)\s*-\s*(\d+)(?:\s.*)?$/i);
+  const m = text.match(/\d{2}-\d{2}-\d{4}\s*-\s*(.+?)\s+-\s+(\d+)(?:\s.*)?$/i);
   if (m) {
     const articlePart = m[1].trim();
     if (/^\d/.test(articlePart)) {
@@ -421,4 +408,10 @@ function _parseOldStyleRemainder(remainder) {
   }
 
   return null;
+}
+
+// The last number in "391BIS,L4 - 01" is a publication counter.
+function oldSuffixedArticle(text) {
+  const match = text.match(/\d{2}-\d{2}-\d{4}\s+-\s+(\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies))(?=,|\s+-\s+\d+|$)/i);
+  return match ? [match[1].toLowerCase()] : null;
 }

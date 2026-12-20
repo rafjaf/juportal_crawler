@@ -1,20 +1,10 @@
 import chalk from 'chalk';
 import xml2js from 'xml2js';
-import { ROBOTS_TXT_URL, RE_ART_REF_WITH_COUNTER, RE_ART_REF_NO_COUNTER, RE_ART_REF_NO_DATE, RE_REF_NO_ART, RE_LEGAL_PRINCIPLE, RE_PUBLICATION_REF, RE_OLD_STYLE_ART_REF } from './constants.js';
+import { ROBOTS_TXT_URL, RE_LEGAL_PRINCIPLE, RE_PUBLICATION_REF } from './constants.js';
 import { logInfo, logWarn, logSuccess, timestamp } from './logger.js';
 import { fetchWithRetry } from './fetch.js';
-import {
-  normalizeWhitespace,
-  normalizeEliToFrench,
-  normalizeCgiUrl,
-  parseArticleNumbers,
-  extractLegalBasisKey,
-  extractDateFromBasisText,
-  buildBasisTextLookup,
-  extractOldStyleArticle,
-  extractOldStyleArticleWithEli,
-  extractPublicationCounter,
-} from './utils.js';
+import { normalizeWhitespace, extractLegalBasisKey, extractDateFromBasisText, extractPublicationCounter } from './utils.js';
+import { basisArticles, basisLink, incompatibleVolume } from './basis.js';
 import { correctEliByDate } from './split_texts.js';
 import { classifyRollNumber, extractRollNumberReference } from './roll_number.js';
 
@@ -69,6 +59,8 @@ export async function fetchSitemapIndexUrls() {
 
   logSuccess(`✔ Found ${sitemapUrls.length} sitemap index URLs in robots.txt`);
   
+  if (!sitemapUrls.length) throw new Error('No sitemap indexes in robots.txt');
+
   // Sort by date descending (most recent first)
   // URL format: .../YYYY/MM/DD/sitemap_index_N.xml
   sitemapUrls.sort((a, b) => {
@@ -101,7 +93,8 @@ export async function fetchSitemapUrls(sitemapIndexUrl) {
   const result = await xml2js.parseStringPromise(xml, { explicitArray: false });
   
   const sitemapIndex = result.sitemapindex;
-  if (!sitemapIndex || !sitemapIndex.sitemap) {
+  if (sitemapIndex == null) throw new Error('Expected a sitemap index');
+  if (!sitemapIndex.sitemap) {
     logWarn(`⚠ No sitemaps found in ${sitemapIndexUrl}`);
     return [];
   }
@@ -111,14 +104,15 @@ export async function fetchSitemapUrls(sitemapIndexUrl) {
     ? sitemapIndex.sitemap 
     : [sitemapIndex.sitemap];
 
-  return sitemaps.map(s => s.loc).filter(Boolean);
+  if (sitemaps.some(s => !s.loc)) throw new Error('Missing sitemap location');
+  return sitemaps.map(s => s.loc);
 }
 
 // ─── Sitemap XML Parsing ─────────────────────────────────────────────────────
 
 /**
  * Parse a sitemap XML and extract judgement data.
- * Returns null if the judgement is not from CASS court.
+ * Non-CASS entries return a skipped result. Invalid XML remains retryable.
  */
 export async function parseSitemapXml(sitemapUrl) {
   const xml = await fetchWithRetry(sitemapUrl);
@@ -130,6 +124,10 @@ export async function parseSitemapXml(sitemapUrl) {
  * both legacy and CAS numbering formats can be covered by offline fixtures.
  */
 export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>') {
+  // Some Juportal roll numbers contain a literal " & " between cases.
+  // Limit repair to that exact text pattern, leaving entities and CDATA alone.
+  xml = xml.replace(/<ecli:reference\b[^>]*>\s*(?:Rolnummer|Numéro de rôle)[^<]*/gi,
+    ref => ref.replace(/\s&(?=\s)/g, ' &amp;'));
   const result = await xml2js.parseStringPromise(xml, {
     explicitArray: false,
     tagNameProcessors: [name => name.replace(/^ecli:/, '')],
@@ -139,14 +137,14 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
   const urlset = result.urlset;
   if (!urlset || !urlset.url) {
     logWarn(`⚠ No URL entry found in ${sitemapUrl}`);
-    return null;
+    throw new Error('Missing judgement metadata');
   }
 
   const urlEntry = urlset.url;
   const doc = urlEntry.document;
   if (!doc || !doc.metadata) {
     logWarn(`⚠ No ecli:document/metadata found in ${sitemapUrl}`);
-    return null;
+    throw new Error('Missing judgement metadata');
   }
 
   const meta = doc.metadata;
@@ -154,6 +152,7 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
   // ─── Court check ───
   const isVersionOf = meta.isVersionOf;
   const court = isVersionOf?.court;
+  if (!court) throw new Error('Missing court');
   if (court !== 'CASS') {
     return { skipped: true, court };
   }
@@ -162,7 +161,8 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
   const ecli = isVersionOf?.$?.value || isVersionOf?.value;
 
   // Skip conclusions (CONC); only process judgements (ARR)
-  if (!ecli || !ecli.includes('ARR')) {
+  if (!ecli) throw new Error('Missing ECLI');
+  if (!ecli.includes('ARR')) {
     return { skipped: true, court, ecli };
   }
 
@@ -199,7 +199,7 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
     const abstracts = Array.isArray(rawAbstracts) ? rawAbstracts : [rawAbstracts];
     for (const abs of abstracts) {
       const lang = abs?.$?.lang;
-      const text = normalizeWhitespace(abs?._ || abs || '');
+      const text = normalizeWhitespace(typeof abs === 'string' ? abs : abs?._ || '');
       if (!text) continue;
       if (lang === 'fr') {
         abstractsFR.push(text);
@@ -215,246 +215,92 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
   if (rawDescriptions) {
     const descs = Array.isArray(rawDescriptions) ? rawDescriptions : [rawDescriptions];
     hasXmlDescriptions = descs.some(d => {
-      const text = normalizeWhitespace(d?._ || d || '');
+      const text = normalizeWhitespace(typeof d === 'string' ? d : d?._ || '');
       return !!text;
     });
   }
 
   // ─── References: role number, legal bases with ELI ───
   let roleNumber = null;
-  const legalBases = []; // { article, eli } — resolved
-  const legalBasesWithoutEli = []; // { article, rawText } — ELI absent in XML
-  const allBasisTexts = []; // { article, rawText, lang } — for FR/NL correlation
-  
-  const rawRefs = meta.reference;
-  if (rawRefs) {
-    const refs = Array.isArray(rawRefs) ? rawRefs : [rawRefs];
-    
-    // Parse references - ELI follows the article(s) it applies to
-    // We need to track the current "law" group to associate articles with their ELI
-    let currentArticles = []; // articles pending an ELI assignment
-    let currentLawKey = null; // the law descriptor to group articles
-    const lawKeyEliCache = {}; // lawKey → last ELI seen for that law (handles repeated articles without repeated ELI)
-    
-    for (const ref of refs) {
-      const type = ref?.$?.type;
-      const lang = ref?.$?.lang;
-      // Collapse internal whitespace so multiline XML text values match cleanly
-      const text = normalizeWhitespace((ref?._ || ref || '').toString());
+  const legalBasesWithoutEli = [];
+  const unextractable = [];
+  const resolved = new Map();
+  const cachedLinks = new Map();
+  let pending = [];
+  let key = null;
 
-      if (type === 'OTHER') {
-        // Check for role number
-        const extractedRollNumber = extractRollNumberReference(text);
-        if (extractedRollNumber) {
-          roleNumber = extractedRollNumber;
-          continue;
-        }
-
-        // Check if it's a URL (not an article reference)
-        if (text.startsWith('http://') || text.startsWith('https://')) {
-          // This is a non-ELI law URL (e.g. ejustice.just.fgov.be/cgi_loi/...)
-          // Treat it similarly to an ELI for the pending articles
-          if (currentArticles.length > 0) {
-            _disambiguateBareNumbers(currentArticles);
-            if (currentLawKey) lawKeyEliCache[currentLawKey] = text;
-            for (const art of currentArticles) {
-              art.eli = text;
-            }
-            legalBases.push(...currentArticles);
-            currentArticles = [];
-            currentLawKey = null;
-          }
-          continue;
-        }
-
-        // Detect general legal principles: no ELI, no article number, no law date.
-        // e.g. "Principe général du droit van ...", "Algemeen rechtsbeginsel van ..."
-        if (RE_LEGAL_PRINCIPLE.test(text)) {
-          // Flush any pending articles for the previous law group first
-          if (currentArticles.length > 0) {
-            legalBasesWithoutEli.push(...currentArticles.map(a => ({ article: a.article, rawLegalBasisText: extractLegalBasisKey(a.rawText) })));
-            currentArticles = [];
-            currentLawKey = null;
-          }
-          logInfo(chalk.gray(`${timestamp()}       Legal principle (XML) | raw="${text}" | no ELI`));
-          legalBasesWithoutEli.push({ article: null, rawLegalBasisText: text });
-          continue;
-        }
-
-        // Parse article reference: "Law name - DD-MM-YYYY - [prefix] Art. X [- NN]"
-        // Also matches no-date forms (RE_ART_REF_NO_DATE).
-        // The trailing counter (- NN) is optional; support Art., Artt., Ar., At., etc.
-        const artMatch =
-          text.match(RE_ART_REF_WITH_COUNTER) ||
-          text.match(RE_ART_REF_NO_COUNTER) ||
-          text.match(RE_ART_REF_NO_DATE);
-        if (artMatch) {
-          // Derive the law name from the full text rather than a regex capture group,
-          // keeping the regex signature consistent with judgement.js (one capture group).
-          const lawName = extractLegalBasisKey(text);
-          const rawArticles = artMatch[1].trim();
-          
-          const articles = parseArticleNumbers(rawArticles, text);
-          
-          // Build a law identifier key
-          const newLawKey = lawName;
-          
-          logInfo(chalk.gray(`${timestamp()}       Legal basis (XML) | raw="${text}" | articles=[${articles.join(', ')}] | awaiting ELI`));
-
-          if (newLawKey !== currentLawKey) {
-            // New law group — flush previous articles that never received an ELI.
-            // If the same law key appeared earlier and its ELI is cached, reuse it.
-            if (currentArticles.length > 0) {
-              const cachedEli = currentLawKey && lawKeyEliCache[currentLawKey];
-              if (cachedEli) {
-                _disambiguateBareNumbers(currentArticles);
-                for (const a of currentArticles) { a.eli = cachedEli; }
-                legalBases.push(...currentArticles);
-              } else {
-                legalBasesWithoutEli.push(...currentArticles.map(a => ({ article: a.article, rawLegalBasisText: extractLegalBasisKey(a.rawText) })));
-              }
-            }
-            currentArticles = [];
-            currentLawKey = newLawKey;
-          }
-          
-          for (const art of articles) {
-            currentArticles.push({ article: art, eli: null, lang: lang || 'fr', rawText: text });
-            allBasisTexts.push({ article: art, rawText: text, lang: lang || 'fr' });
-          }
-          continue;
-        }
-
-        // Detect a law reference with a date but no specific article → use "general".
-        // e.g. "L. du 15 décembre 1980 ... - 15-12-1980 - 30 Lien ELI No pub 1980121550"
-        //      "Directive 2014/41/UE ... - 03-04-2014"
-        if (RE_REF_NO_ART.test(text)) {
-          const newLawKey = extractLegalBasisKey(text);
-          // Try to detect an article: first try two-segment format (DATE - ART - COUNTER)
-          // used in modern sitemaps with ELI; then fall back to single-segment old format
-          // (DATE - ART) used in pre-ELI sitemaps, e.g. "Titre préliminaire - 17-04-1878 - 26".
-          let detectedArticles = extractOldStyleArticleWithEli(text);
-          if (!detectedArticles || detectedArticles.length === 0) {
-            detectedArticles = extractOldStyleArticle(text);
-          }
-          const article = (detectedArticles && detectedArticles.length > 0) ? detectedArticles[0] : 'general';
-          logInfo(chalk.gray(`${timestamp()}       No-article law ref (XML) | raw="${text}" | article=${article} | awaiting ELI`));
-          // Flush previous articles for a different law group
-          if (newLawKey !== currentLawKey) {
-            if (currentArticles.length > 0) {
-              const cachedEli = currentLawKey && lawKeyEliCache[currentLawKey];
-              if (cachedEli) {
-                _disambiguateBareNumbers(currentArticles);
-                for (const a of currentArticles) { a.eli = cachedEli; }
-                legalBases.push(...currentArticles);
-              } else {
-                legalBasesWithoutEli.push(...currentArticles.map(a => ({ article: a.article, rawLegalBasisText: extractLegalBasisKey(a.rawText) })));
-              }
-            }
-            currentArticles = [];
-            currentLawKey = newLawKey;
-          }
-          currentArticles.push({ article, eli: null, lang: lang || 'fr', rawText: text });
-          allBasisTexts.push({ article, rawText: text, lang: lang || 'fr' });
-          continue;
-        }
-
-        // Skip publication journal cross-references (e.g. "ARRESTEN VAN HET HOF VAN CASSATIE - - 1972(P.31-43)").
-        // These are not legal bases — the double dash marks an empty article column.
-        if (RE_PUBLICATION_REF.test(text)) {
-          logInfo(chalk.gray(`${timestamp()}       Publication ref skipped (XML) | raw="${text}"`));
-          continue;
-        }
-
-        // Old-style legal basis: "Law Name - ArticleNumber" (no date, no "Art.").
-        // Used in older Belgian judgements, e.g. "ancien Code Civil - 544".
-        // No ELI is available for these, so they go directly to legalBasesWithoutEli.
-        const oldStyleMatch = text.match(RE_OLD_STYLE_ART_REF);
-        if (oldStyleMatch) {
-          const articles = parseArticleNumbers(oldStyleMatch[1].trim(), text);
-          const lawKey = extractLegalBasisKey(text);
-          logInfo(chalk.gray(`${timestamp()}       Old-style legal basis (XML) | raw="${text}" | articles=[${articles.join(', ')}]`));
-          for (const art of articles) {
-            legalBasesWithoutEli.push({ article: art, rawLegalBasisText: lawKey });
-            allBasisTexts.push({ article: art, rawText: text, lang: lang || 'fr' });
-          }
-          continue;
-        }
-      }
-
-      if (type === 'ELI') {
-        // This ELI applies to all currentArticles
-        if (currentArticles.length > 0) {
-          _disambiguateBareNumbers(currentArticles);
-          if (currentLawKey) lawKeyEliCache[currentLawKey] = text;
-          for (const art of currentArticles) {
-            art.eli = text;
-          }
-          legalBases.push(...currentArticles);
-          currentArticles = [];
-          currentLawKey = null;
-        }
-        continue;
-      }
+  // Defer article parsing until we know if a link follows. A bare number
+  // after a date may be a publication counter on a linked reference.
+  function flush(link = null) {
+    if (!pending.length) return;
+    if (link) cachedLinks.set(key, link);
+    const eli = link || cachedLinks.get(key);
+    const group = [];
+    for (const { rawText, lang } of pending) {
+      const articles = basisArticles(rawText, !!eli);
+      if (!articles.length) unextractable.push(rawText);
+      for (const article of articles) group.push({ article, rawText, lang });
     }
-
-    // Flush remaining articles (those without an ELI).
-    // Reuse the cached ELI for the law key if available.
-    if (currentArticles.length > 0) {
-      const cachedEli = currentLawKey && lawKeyEliCache[currentLawKey];
-      if (cachedEli) {
-        _disambiguateBareNumbers(currentArticles);
-        for (const a of currentArticles) { a.eli = cachedEli; }
-        legalBases.push(...currentArticles);
+    if (eli) _disambiguateBareNumbers(group);
+    for (const base of group) {
+      const { rawText, article, lang } = base;
+      const field = lang === 'nl' ? 'legalBasisNL' : 'legalBasisFR';
+      const corrected = correctEliByDate(eli, article, extractDateFromBasisText(rawText));
+      if (corrected) {
+        if (incompatibleVolume(corrected, article)) {
+          unextractable.push(rawText);
+          continue;
+        }
+        const id = article + '|' + corrected;
+        if (!resolved.has(id)) resolved.set(id, { ...base, eli: corrected });
+        resolved.get(id)[field] = rawText;
       } else {
-        legalBasesWithoutEli.push(...currentArticles.map(a => ({ article: a.article, rawLegalBasisText: extractLegalBasisKey(a.rawText) })));
+        legalBasesWithoutEli.push({ article, rawLegalBasisText: key, [field]: rawText });
       }
+      logInfo(chalk.gray(`${timestamp()}       Legal basis (XML) | raw="${rawText}" | article=${article} | eli=${corrected || 'MISSING'}`));
     }
+    pending = [];
+    key = null;
   }
 
-  // Deduplicate legal bases (same article + same ELI), keep only those with a resolvable ELI
-  const basisTextLookup = buildBasisTextLookup(allBasisTexts);
-  const seenBases = new Set();
-  const uniqueBases = [];
-  for (const lb of legalBases) {
-    if (!lb.eli) continue;
-
-    let eli = lb.eli;
-    if (eli.includes('/eli/')) {
-      // Normalize to French document type
-      eli = normalizeEliToFrench(eli);
-    } else if (eli.startsWith('http://') || eli.startsWith('https://')) {
-      // Normalize cgi_wet → cgi_loi; keep cgi_loi as-is
-      const normalized = normalizeCgiUrl(eli);
-      if (!normalized) continue; // not a recognized cgi URL, skip
-      eli = normalized;
-    } else {
+  for (const ref of [meta.reference].flat()) {
+    const type = ref?.$?.type;
+    if (type !== 'OTHER' && type !== 'ELI') continue;
+    const text = normalizeWhitespace(ref?._ || '');
+    const lang = ref.$.lang || 'fr';
+    if (type === 'ELI' || /^https?:\/\//i.test(text)) {
+      const link = basisLink(text);
+      if (type === 'ELI' && (!pending.length || !link)) unextractable.push(text);
+      flush(link);
       continue;
     }
-
-    // Correct ELI based on the date in the raw legal-basis text when the
-    // ELI belongs to a split text with overlapping parts (e.g. TPCPP / CIC).
-    const rawDate = extractDateFromBasisText(lb.rawText || '');
-    if (rawDate) {
-      eli = correctEliByDate(eli, lb.article, rawDate);
+    const roll = extractRollNumberReference(text);
+    if (roll) {
+      flush();
+      roleNumber = roll;
+      continue;
     }
-
-    const key = `${lb.article}|${eli}`;
-    if (!seenBases.has(key)) {
-      seenBases.add(key);
-      const date = rawDate || 'no-date';
-      const texts = basisTextLookup[`${lb.article}|${date}`] || {};
-      uniqueBases.push({ ...lb, eli, legalBasisFR: texts.fr || null, legalBasisNL: texts.nl || null });
+    if (RE_PUBLICATION_REF.test(text) || / - (?:19|20)\d{2}, (?:n°|nr\.|p\.)/i.test(text)) {
+      flush();
+      continue;
     }
+    if (RE_LEGAL_PRINCIPLE.test(text)) {
+      flush();
+      legalBasesWithoutEli.push({ article: null, rawLegalBasisText: text });
+      continue;
+    }
+    // Ignore journal citations and free prose. Keep unfamiliar dated
+    // references for errors.json even if this judgement has no other basis.
+    if (!/\s-\s|\d{2}-\d{2}-\d{4}|-\s*Art\./i.test(text)) {
+      flush();
+      continue;
+    }
+    const newKey = extractLegalBasisKey(text);
+    if (newKey !== key) flush();
+    key = newKey;
+    pending.push({ rawText: text, lang });
   }
-
-  // Enrich legalBasesWithoutEli with FR/NL raw texts
-  for (const entry of legalBasesWithoutEli) {
-    const date = extractDateFromBasisText(entry.rawLegalBasisText || '') || 'no-date';
-    const texts = basisTextLookup[`${entry.article}|${date}`] || {};
-    entry.legalBasisFR = texts.fr || null;
-    entry.legalBasisNL = texts.nl || null;
-  }
+  flush();
 
   const { rollNumberSystem, matterFromRollNumber } = classifyRollNumber(roleNumber);
 
@@ -471,7 +317,8 @@ export async function parseSitemapXmlContent(xml, sitemapUrl = '<inline sitemap>
     abstractsFR,
     abstractsNL,
     hasXmlDescriptions,
-    legalBases: uniqueBases,
+    legalBases: [...resolved.values()],
+    unextractable,
     legalBasesWithoutEli,
   };
 }

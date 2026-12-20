@@ -6,3 +6,5 @@ related/
 scheduled_run.log
 scheduled_run.sh
 /*.json
+
+/review/
