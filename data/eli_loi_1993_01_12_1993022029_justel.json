@@ -75,12 +75,20 @@
       "date": "2009-02-27",
       "roleNumber": "C.07.0527.N",
       "sitemap": [
-        "https://juportal.just.fgov.be/JUPORTAsitemap/2009/02/27/sitemap_7.xml"
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2009/02/27/sitemap_7.xml",
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/18/sitemap_2.xml"
       ],
       "abstractFR": [
         "L'expertise ne peut concerner que des constatations ou un avis technique; le juge qui, pour prévenir d'autres dommages à l'environnement, ordonne la cessation des travaux exécutés et l'exécution de travaux de réparation, est tenu de préciser lui-même les directives éventuelles à suivre; il ne peut charger l'expert qu'il a désigné d'élaborer des directives qui sont directement obligatoires pour la partie qui est tenue de l'exécution des travaux (1). (1) Voir Cass., 12 décembre 1985, RG 7373, Pas., 1986, n° 254; Cass., 14 septembre 1992, RG 9311, Pas., 1992, n° 605; Cass., 3 juin 2004, RG C.03.0111.N, Pas., 2004, n° 303."
       ],
-      "abstractNL": null
+      "abstractNL": [
+        "Het deskundigenonderzoek mag enkel vaststellingen of een technisch advies betreffen; de rechter, die, om verdere schade aan het leefmilieu te voorkomen, beveelt dat uitgevoerde werken ongedaan worden gemaakt en de uitvoering van herstelwerken gelast, dient de desgevallend hierbij in acht te nemen richtlijnen zelf te preciseren; hij kan de door hem aangestelde deskundige niet gelasten richtlijnen uit te vaardigen die rechtstreeks bindend zijn voor de partij die tot de uitvoering van de werken gehouden is (1). (1) Zie Cass., 12 dec. 1985, AR 7373, A.C., 1985-86, nr. 254; Cass., 14 sept. 1992, AR 9311, A.C., 1991-92, nr. 605; Cass., 3 juni 2004, AR C.03.0111.N ECLI:BE:CASS:2004:ARR.20040603.9, A.C., 2004, nr. 303."
+      ],
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "civil",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2009:ARR.20090227.6"
+      ]
     },
     "ECLI:BE:CASS:2008:ARR.20080331.5": {
       "court": "CASS",

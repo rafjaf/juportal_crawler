@@ -2788,6 +2788,27 @@
       ]
     }
   },
+  "138": {
+    "ECLI:BE:CASS:2005:ARR.20050324.10": {
+      "court": "CASS",
+      "date": "2005-03-24",
+      "roleNumber": "C.04.0016.F-C.04.0188.F",
+      "rollNumberSystem": "legacy",
+      "matterFromRollNumber": "civil",
+      "judgementUrls": [
+        "https://juportal.just.fgov.be/content/ViewDecision.php?id=ECLI:BE:CASS:2005:ARR.20050324.10"
+      ],
+      "sitemap": [
+        "https://juportal.just.fgov.be/JUPORTAsitemap/2026/12/18/sitemap_7.xml"
+      ],
+      "abstractFR": [
+        "En cas de pluralité de fautes, il appartient au juge de vérifier si le lien qui unit chacune de ces fautes au dommage revêt un caractère de nécessité et d'examiner, dès lors, si chacune des fautes constatées a, nonobstant l'interposition d'une autre faute, nécessairement créé le dommage, c'est-à-dire de vérifier pour chaque faute si, sans celle-ci, le dommage tel qu'il se présente in concreto se serait réalisé (1). (1) Cass., 24 mars 1999, RG P.98.1479.F, n° 177."
+      ],
+      "abstractNL": [
+        "In geval van verschillende fouten staat het aan de rechter na te gaan of er een noodzakelijk verband bestaat tussen elke fout en de schade en, bijgevolg, voor elke vastgestelde fout na te gaan of die fout, los van de andere, de schade noodzakelijkerwijs heeft veroorzaakt, d.w.z. dat hij voor elke fout moet nagaan of de schade, zoals ze zich in concreto voordoet, ook zonder die fout zou zijn ontstaan (1). (1) Cass., 24 maart 1999, AR P.98.1479.F, nr 177."
+      ]
+    }
+  },
   "144": {
     "ECLI:BE:CASS:1981:ARR.19810402.11": {
       "court": "CASS",
